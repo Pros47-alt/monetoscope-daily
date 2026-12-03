@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Monetoscope · Daily wisdom</title><meta name="description" content="Daily biblical wisdom on money, by Dr. Prosper Stephane Ateba Bouli."><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/_astro/BaseLayout.DZcN5ekL.css"><style>
+.page{padding-top:clamp(32px,6vw,72px);padding-bottom:64px}
+.dek{color:var(--ink-soft);font-size:1.15rem}
+.dateline{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0 28px}
+.grid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.block{border-top:1.5px solid var(--ink);padding-top:16px}
+.block h3{margin-bottom:.4em}
+.block ul{margin:0;padding-left:1.1em}.block li{margin-bottom:.55em;max-width:68ch}
+table.board{width:100%;border-collapse:collapse;font-size:.92rem}
+.board th,.board td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+.board th:first-child,.board td:first-child{text-align:left}
+.board thead th{border-bottom:1.5px solid var(--ink);font-weight:500;color:var(--ink-soft);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.up{color:var(--ledger-green)}.down{color:var(--rust)}
+.sources{font-size:.85rem}.sources li{margin-bottom:.35em}
+.disclaimer{margin-top:40px}
+.tv{margin:12px 0 0;min-height:80px}
+.news{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.news li{display:grid;grid-template-columns:150px 1fr;gap:6px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.news h3{margin:0 0 .35em}.news p{margin:0 0 .5em}
+@media (width<=640px){.news li{grid-template-columns:1fr}}
+.verse{font-family:var(--font-display);font-size:clamp(1.4rem,3vw,2rem);line-height:1.3;margin:0 0 .3em;max-width:34ch}
+.ref{font-family:var(--font-mono);color:var(--brass-ink);font-size:.9rem;margin-bottom:24px}
+.reflection p{font-size:1.1rem}
+.byline{font-family:var(--font-mono);font-size:.85rem;color:var(--ink-soft);margin-top:20px}
+.placeholder{border:1.5px dashed var(--rust);padding:12px 14px;color:var(--rust);font-family:var(--font-mono);font-size:.88rem}
+.past{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.past li{border-bottom:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:140px 1fr;gap:4px 20px}
+.past button{all:unset;cursor:pointer;font-family:var(--font-display);font-weight:600;font-size:1.15rem;color:var(--ink)}
+.past button:hover{color:var(--rust)}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="masthead" data-astro-cid-v3lsk6py><div class="wrap bar" data-astro-cid-v3lsk6py><a class="wordmark" href="/" data-astro-cid-v3lsk6py>Monetoscope</a><nav aria-label="Main" data-astro-cid-v3lsk6py><ul data-astro-cid-v3lsk6py><li data-astro-cid-v3lsk6py><a href="/" data-astro-cid-v3lsk6py>Current issue</a></li><li data-astro-cid-v3lsk6py><a href="/issues" data-astro-cid-v3lsk6py>Archive</a></li><li data-astro-cid-v3lsk6py><a href="/daily/markets/" data-astro-cid-v3lsk6py>Markets</a></li><li data-astro-cid-v3lsk6py><a href="/daily/wisdom/" aria-current="page" data-astro-cid-v3lsk6py>Daily wisdom</a></li><li data-astro-cid-v3lsk6py><a href="/daily/africa/" data-astro-cid-v3lsk6py>Africa</a></li><li data-astro-cid-v3lsk6py><a href="/#method" data-astro-cid-v3lsk6py>Sources</a></li></ul></nav></div></header>
+<main id="main"><section class="wrap page">
+<p class="section-num">Daily wisdom</p>
+<h1>Biblical wisdom for your finances</h1>
+<p class="dek">Each day, one passage of Scripture and what it teaches about earning, saving, giving, borrowing and contentment.</p>
+<p class="byline" style="margin-top:0">By Dr. Prosper Stephane Ateba Bouli</p>
+<article class="ledger-card" id="today" style="margin-top:32px" aria-live="polite"><p class="meta">Loading today's wisdom…</p></article>
+</section>
+<section class="section"><div class="wrap">
+<div class="section-head"><p class="section-num">Archive</p><h2>Earlier entries</h2></div>
+<ol class="past" id="past"></ol>
+</div></section></main>
+<script>
+(function(){
+  var esc=function(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML;};
+  var fmt=function(iso){var p=iso.split('-');var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));
+    return d.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});};
+  var today=document.getElementById('today'), past=document.getElementById('past');
+  function show(e){
+    var paras=(e.reflection||[]).map(function(p){return '<p>'+esc(p)+'</p>';}).join('');
+    today.innerHTML=
+      (e.placeholder?'<p class="placeholder">Sample entry. Replace it with your own wisdom in wisdom/entries.json.</p>':'')+
+      '<p class="meta">'+esc(fmt(e.date))+'</p>'+
+      '<h2>'+esc(e.title)+'</h2>'+
+      '<p class="verse">&ldquo;'+esc(e.scripture)+'&rdquo;</p>'+
+      '<p class="ref">'+esc(e.reference)+'</p>'+
+      '<div class="reflection">'+paras+'</div>'+
+      (e.principle?'<p class="notice"><strong>Principle:</strong> '+esc(e.principle)+'</p>':'')+
+      '<p class="byline">Dr. Prosper Stephane Ateba Bouli</p>';
+    if(location.hash!=='#'+e.date && history.replaceState) history.replaceState(null,'','#'+e.date);
+  }
+  fetch('entries.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(list){
+    var n=new Date(),todayIso=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+    list=list.filter(function(e){return e.date<=todayIso;}).sort(function(a,b){return a.date<b.date?1:-1;});
+    if(!list.length){today.innerHTML='<p>The first entry is coming soon.</p>';return;}
+    var want=location.hash.slice(1), pick=list.filter(function(e){return e.date===want;})[0]||list[0];
+    show(pick);
+    past.innerHTML=list.map(function(e,i){return '<li><span class="meta">'+esc(fmt(e.date))+'</span>'+
+      '<span><button type="button" data-i="'+i+'">'+esc(e.title)+'</button><br><span class="meta">'+esc(e.reference)+'</span></span></li>';}).join('');
+    past.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
+      show(list[+b.getAttribute('data-i')]);today.scrollIntoView({behavior:'smooth'});});
+  }).catch(function(){today.innerHTML='<p>Today\'s wisdom could not be loaded. Please refresh the page.</p>';});
+})();
+</script><footer class="site-footer" data-astro-cid-z4jru4n3><div class="wrap" data-astro-cid-z4jru4n3><p class="mono" data-astro-cid-z4jru4n3>Monetoscope · What your money actually meant.</p><p class="meta" data-astro-cid-z4jru4n3>Nothing on this site is investment advice. <a href="/#method" data-astro-cid-z4jru4n3>Method and sources</a></p></div></footer></body></html>
