@@ -29,7 +29,7 @@ table.board{width:100%;border-collapse:collapse;font-size:.92rem}
 @media (width<=640px){.news li{grid-template-columns:1fr}}
 .verse{font-family:var(--font-display);font-size:clamp(1.4rem,3vw,2rem);line-height:1.3;margin:0 0 .3em;max-width:34ch}
 .ref{font-family:var(--font-mono);color:var(--brass-ink);font-size:.9rem;margin-bottom:24px}
-.reflection p{font-size:1.1rem}
+.reflection p,.reflection li{font-size:1.1rem}.reflection ul{padding-left:1.4em;margin:0 0 1em}.reflection li{margin-bottom:.5em;max-width:66ch}.reflection h3{margin-top:1.4em}
 .byline{font-family:var(--font-mono);font-size:.85rem;color:var(--ink-soft);margin-top:20px}
 .placeholder{border:1.5px dashed var(--rust);padding:12px 14px;color:var(--rust);font-family:var(--font-mono);font-size:.88rem}
 .past{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
@@ -203,10 +203,21 @@ wisdom_js = r"""
     return d.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});};
   var today=document.getElementById('today'), past=document.getElementById('past');
   function show(e){
-    var paras=(e.reflection||[]).map(function(p){return '<p>'+esc(p)+'</p>';}).join('');
+    var fmtx=function(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*]+?)\*/g,'$1<em>$2</em>');};
+    var paras='',inList=false;
+    (e.reflection||[]).forEach(function(p){
+      var isItem=/^- /.test(p);
+      if(isItem&&!inList){paras+='<ul>';inList=true;}
+      if(!isItem&&inList){paras+='</ul>';inList=false;}
+      if(isItem) paras+='<li>'+fmtx(p.slice(2))+'</li>';
+      else if(/^## /.test(p)) paras+='<h3>'+fmtx(p.slice(3))+'</h3>';
+      else paras+='<p>'+fmtx(p)+'</p>';
+    });
+    if(inList) paras+='</ul>';
     today.innerHTML=
       (e.placeholder?'<p class="placeholder">Sample entry. Replace it with your own wisdom in wisdom/entries.json.</p>':'')+
       '<p class="meta">'+esc(fmt(e.date))+'</p>'+
+      (e.series?'<p class="section-num">'+esc(e.series)+'</p>':'')+
       '<h2>'+esc(e.title)+'</h2>'+
       '<p class="verse">&ldquo;'+esc(e.scripture)+'&rdquo;</p>'+
       '<p class="ref">'+esc(e.reference)+'</p>'+
