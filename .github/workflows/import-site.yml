@@ -1,0 +1,47 @@
+name: Import existing site and add menu links
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/import-site.yml"]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the live site's files
+        run: |
+          set -euo pipefail
+          B=https://monetoscope.geopolitheos.com
+          get() { mkdir -p "$(dirname "$2")"; curl -fsSL --retry 3 "$B/$1" -o "$2"; echo "got $2 ($(stat -c%s "$2") bytes)"; }
+          get "" index.html
+          get "issues/" issues/index.html
+          get "issues/01-cost-of-living/" issues/01-cost-of-living/index.html
+          get "issues/02-housing/" issues/02-housing/index.html
+          get "favicon.svg" favicon.svg
+          while read -r f; do [ -n "$f" ] && get "_astro/$f" "_astro/$f"; done < .github/astro-files.txt
+      - name: Add menu links
+        run: |
+          set -euo pipefail
+          OLD='<li data-astro-cid-v3lsk6py><a href="/#method" data-astro-cid-v3lsk6py>Sources</a></li>'
+          NEW='<li data-astro-cid-v3lsk6py><a href="/daily/markets/" data-astro-cid-v3lsk6py>Markets</a></li><li data-astro-cid-v3lsk6py><a href="/daily/wisdom/" data-astro-cid-v3lsk6py>Daily wisdom</a></li><li data-astro-cid-v3lsk6py><a href="/daily/africa/" data-astro-cid-v3lsk6py>Africa</a></li>'"$OLD"
+          for f in index.html issues/index.html issues/01-cost-of-living/index.html issues/02-housing/index.html; do
+            if grep -qF 'href="/daily/markets/"' "$f"; then echo "$f already has links"; continue; fi
+            python3 - "$f" "$OLD" "$NEW" <<'PY'
+          import sys
+          p, old, new = sys.argv[1:4]
+          s = open(p, encoding="utf-8").read()
+          n = s.count(old)
+          if n == 0: sys.exit(f"menu not found in {p}")
+          open(p, "w", encoding="utf-8").write(s.replace(old, new))
+          print(f"{p}: replaced {n}")
+          PY
+          done
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import existing site and add menu links to new pages" || echo "nothing to commit"
+          git push
