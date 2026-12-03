@@ -109,11 +109,11 @@ overview = tv("market-overview", {
             {"s": "TVC:US10Y", "d": "US 10-year yield"}, {"s": "TVC:DXY", "d": "US dollar index"},
             {"s": "FX_IDC:EURUSD", "d": "EUR/USD"}, {"s": "FX_IDC:USDZAR", "d": "USD/ZAR"}]}]})
 
-rows = [("S&P 500", "7,402.32", "+0.01%"), ("Dow 30", "51,133.78", "−0.24%"),
-        ("Nasdaq Composite", "24,766.35", "+0.31%"), ("Russell 2000", "2,777.05", "−0.15%"),
-        ("VIX (volatility)", "18.73", "+1.90%"), ("10-year Treasury yield", "5.08%", "unch."),
-        ("Gold (futures)", "$3,774.40", "+2.58%"), ("WTI crude (Jan futures)", "$84.27", "−3.13%"),
-        ("Bitcoin", "$52,158.74", "−12.46%")]
+rows = [("S&P 500", "7,405.98", "+0.06%"), ("Dow 30", "51,156.87", "−0.20%"),
+        ("Nasdaq Composite", "24,773.02", "+0.34%"), ("Russell 2000", "2,778.70", "−0.09%"),
+        ("VIX (volatility)", "18.46", "+0.44%"), ("10-year Treasury yield", "5.08%", "unch."),
+        ("Gold (futures, late session)", "$3,774.40", "+2.58%"), ("WTI crude (Jan futures, late session)", "$84.27", "−3.13%"),
+        ("Bitcoin (6 p.m. ET)", "$53,463.34", "−9.16%")]
 def cls(c): return "up" if c.startswith("+") else ("down" if c.startswith("−") else "")
 board = "".join(f'<tr><td>{n}</td><td>{v}</td><td class="{cls(c)}">{c}</td></tr>' for n, v, c in rows)
 
@@ -131,8 +131,8 @@ markets = head("Markets today", "A daily briefing on stocks, ETFs, crypto, futur
 </section>
 
 <section class="section"><div class="wrap">
-<div class="section-head"><p class="section-num">The numbers</p><h2>Where things stood late Thursday</h2></div>
-<p class="notice">Levels are from late in the session (about 3:40 p.m. ET), as reported by Yahoo Finance. Official closing prints may differ slightly.</p>
+<div class="section-head"><p class="section-num">The numbers</p><h2>Where things stood at Thursday's close</h2></div>
+<p class="notice">Stock indexes, the VIX and the 10-year yield are closing levels as reported by Yahoo Finance. Gold and WTI crude are from late in the session (about 3:40 p.m. ET), because sources disagreed on their final settlement. Bitcoin trades around the clock; its figure is from about 6 p.m. ET.</p>
 <table class="board" style="margin-top:20px"><thead><tr><th>Market</th><th>Level</th><th>Change</th></tr></thead><tbody>{board}</tbody></table>
 </div></section>
 
@@ -140,15 +140,17 @@ markets = head("Markets today", "A daily briefing on stocks, ETFs, crypto, futur
 <div class="section-head"><p class="section-num">The briefing</p><h2>What moved, and why</h2></div>
 <div class="grid">
 <div class="block"><h3>Stocks</h3><ul>
-<li>The indexes ended roughly flat: the Dow slipped while the Nasdaq edged up.</li>
-<li>Nvidia fell about 1.4% as CEO Jensen Huang testified before the Senate Banking Committee about chip exports to China. AMD rose about 6% and Intel about 4%.</li>
-<li>Cybersecurity stocks surged. CrowdStrike, Palo Alto Networks and Cloudflare each gained more than 12% early in the day.</li>
-<li>Salesforce fell after guiding fourth-quarter revenue to $12.14 to $12.29 billion, below the $12.34 billion analysts expected.</li>
+<li>The indexes ended roughly flat: the Dow slipped 0.2% while the Nasdaq recovered from early losses to close up 0.3%.</li>
+<li>Nvidia closed down 0.76% at $150.57 after CEO Jensen Huang testified before the Senate Banking Committee. He acknowledged chips were being smuggled into China and said he learned of it from media reports. AMD rose about 6%; Intel and Broadcom also gained.</li>
+<li>Cybersecurity stocks surged on expectations of security upgrades. Palo Alto Networks was up about 16% and Cisco about 10% by late morning.</li>
+<li>Salesforce fell about 9% in morning trading after guiding fourth-quarter revenue to $12.14 to $12.29 billion, below the $12.34 billion analysts expected. C3.ai dropped more than 25% after withdrawing its long-term financial targets.</li>
+<li>Anthropic shares hit a record high and have added more than $500 billion in market value since their November 25 low.</li>
 </ul></div>
 <div class="block"><h3>Crypto</h3><ul>
-<li>Bitcoin dropped as much as 13% and briefly fell below $51,000, its lowest level since August 2024. It is down about 40% this year.</li>
+<li>Bitcoin dropped as much as 13% and briefly fell below $51,000, its lowest level since August 2024, before steadying near $53,500 in the evening, still down about 9% on the day. It is down about 40% this year.</li>
 <li>The trigger was an NSA warning urging a faster move to post-quantum encryption, backed by major tech firms. The wider crypto market lost about $170 billion in value.</li>
 <li>Crypto-linked stocks fell: Strategy about 15%, Coinbase and Circle about 8%. Zcash rose as much as 16%.</li>
+<li>Coinbase CEO Brian Armstrong declared a "code red" on cryptography protection, calling it the company's top priority, while saying there is no immediate threat to Coinbase or crypto.</li>
 <li>Solana says it aims to upgrade its network to post-quantum protection by March 31, 2027.</li>
 </ul></div>
 <div class="block"><h3>Futures and commodities</h3><ul>
@@ -274,10 +276,14 @@ news = [
   "The EBRD opened its first Nairobi office, which covers Benin, Côte d'Ivoire, Kenya, Nigeria and Senegal. It has already agreed about €150 million of investment in Kenya across finance, telecoms and climate infrastructure.",
   "Why it matters: a new lender on the ground means more financing options for mid-sized African companies.",
   "fundsforNGOs News", "https://news.fundsforngos.org/2026/12/02/ebrd-opens-nairobi-hub-e150-million-kenya-investment/"),
- ("Dec 1, 2026", "Pan-African", "AfDB approves up to $250 million for green mobility",
-  "The African Development Bank approved up to $250 million to speed up green transport and draw in private investment. Kenya is among six countries targeted.",
-  "Opportunity: electric buses, motorcycles and charging networks are becoming financeable businesses.",
-  "African Development Bank", "https://afdb.org/en"),
+ ("Dec 1, 2026", "Pan-African · Kenya · Nigeria · Zambia", "WIOCC lines up as much as $450 million for fiber and data centers",
+  "The Africa Finance Corporation and Saudi-backed Vision Invest signed for $300 million of new equity, and the U.S. International Development Finance Corporation authorized up to $142 million more, plus up to $13 million in follow-on funding. The money will extend fiber and add nearly 25 megawatts of data center capacity, with upgrades named in Kenya, Nigeria and Zambia. The deal is expected to close by mid-2027.",
+  "Why it matters: faster, cheaper connectivity underpins fintech, cloud and AI services across the continent.",
+  "Empower Africa", "https://empowerafrica.com/wiocc-group-signs-up-to-450-million-deal-to-expand-africas-digital-infrastructure/"),
+ ("Dec 1, 2026", "Pan-African", "LoftyInc closes a $60 million-plus fund for African startups",
+  "LoftyInc Capital closed its Alpha Fund at more than $60 million from 38 investors, including FMO, the IFC and Ci Gaba, a fund of funds backed largely by Ghanaian pension funds. It will write cheques of about $1 million, up to $2 million, to startups preparing for Series A in Nigeria, Kenya, South Africa, Egypt and French-speaking Africa.",
+  "Why it matters: African pension money is starting to back local venture capital, a source of long-term funding the region has lacked.",
+  "Empower Africa", "https://empowerafrica.com/loftyinc-capital-has-closed-its-alpha-fund-at-more-than-60-million-to-back-african-tech-startups-as-they-prepare-for-series-a/"),
  ("Dec 1, 2026", "Kenya", "Kenyan inflation breaks the central bank's target",
   "Annual inflation rose to 7.6% in November from 7.3% in October, above the Central Bank of Kenya's 2.5% to 7.5% range for the first time in more than three years. Food and housing costs drove the rise.",
   "Watch: a possible rate response from the central bank, and pressure on household budgets.",
@@ -306,7 +312,7 @@ africa = head("Africa", "Business and investment opportunities and news across s
 <div class="grid">
 <div class="block"><h3>Capital markets</h3><p>Cross-border listings like Dangote's let investors in one country buy into companies in another. Watch the Nairobi and Lagos exchanges for more.</p></div>
 <div class="block"><h3>Private equity</h3><p>Development lenders are backing funds that invest in consumer goods, healthcare, education, fintech and agriculture across Kenya, Nigeria and Côte d'Ivoire.</p></div>
-<div class="block"><h3>Green transport</h3><p>New AfDB money for electric mobility opens room for vehicle assembly, financing and charging businesses.</p></div>
+<div class="block"><h3>Digital infrastructure and venture</h3><p>Fiber and data center money, like WIOCC's, and new startup funds such as LoftyInc's, point to growing demand for digital services and the businesses built on them.</p></div>
 <div class="block"><h3>Risks to weigh</h3><p>Rising inflation in Kenya and pressure on small banks are reminders to check currency, interest-rate and counterparty risk before investing.</p></div>
 </div>
 <p class="notice disclaimer">This page is information, not investment advice. Do your own research and consult a licensed adviser before investing.</p>
