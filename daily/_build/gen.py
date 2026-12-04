@@ -76,6 +76,8 @@ tape = tv("ticker-tape", {"symbols": [
     {"proName": "FOREXCOM:SPXUSD", "title": "S&P 500"},
     {"proName": "FOREXCOM:NSXUSD", "title": "Nasdaq 100"},
     {"proName": "FOREXCOM:DJI", "title": "Dow 30"},
+    {"proName": "CME_MINI:ES1!", "title": "S&P futures"},
+    {"proName": "CME_MINI:NQ1!", "title": "Nasdaq futures"},
     {"proName": "AMEX:SPY", "title": "SPY"},
     {"proName": "NASDAQ:QQQ", "title": "QQQ"},
     {"proName": "BITSTAMP:BTCUSD", "title": "Bitcoin"},
@@ -95,6 +97,11 @@ overview = tv("market-overview", {
             {"s": "FOREXCOM:SPXUSD", "d": "S&P 500"}, {"s": "FOREXCOM:NSXUSD", "d": "Nasdaq 100"},
             {"s": "FOREXCOM:DJI", "d": "Dow 30"}, {"s": "INDEX:NKY", "d": "Nikkei 225"},
             {"s": "INDEX:DEU40", "d": "DAX"}, {"s": "FOREXCOM:UKXGBP", "d": "FTSE 100"}]},
+        {"title": "Futures", "symbols": [
+            {"s": "CME_MINI:ES1!", "d": "E-mini S&P 500"}, {"s": "CME_MINI:NQ1!", "d": "E-mini Nasdaq 100"},
+            {"s": "CBOT_MINI:YM1!", "d": "E-mini Dow"}, {"s": "CME_MINI:RTY1!", "d": "E-mini Russell 2000"},
+            {"s": "NYMEX:CL1!", "d": "WTI crude oil"}, {"s": "COMEX:GC1!", "d": "Gold"},
+            {"s": "NYMEX:NG1!", "d": "Natural gas"}, {"s": "CBOT:ZN1!", "d": "10-year T-note"}]},
         {"title": "ETFs", "symbols": [
             {"s": "AMEX:SPY", "d": "SPDR S&P 500"}, {"s": "NASDAQ:QQQ", "d": "Invesco QQQ"},
             {"s": "AMEX:IWM", "d": "iShares Russell 2000"}, {"s": "AMEX:GLD", "d": "SPDR Gold"},
@@ -112,10 +119,13 @@ overview = tv("market-overview", {
 rows = [("S&P 500", "7,405.98", "+0.06%"), ("Dow 30", "51,156.87", "−0.20%"),
         ("Nasdaq Composite", "24,773.02", "+0.34%"), ("Russell 2000", "2,778.70", "−0.09%"),
         ("VIX (volatility)", "18.46", "+0.44%"), ("10-year Treasury yield", "5.08%", "unch."),
-        ("Gold (futures, late session)", "$3,774.40", "+2.58%"), ("WTI crude (Jan futures, late session)", "$84.27", "−3.13%"),
         ("Bitcoin (6 p.m. ET)", "$53,463.34", "−9.16%")]
+# Futures: (contract, level, change). Use settlement prices where available; say otherwise in futures_note.
+futures_rows = [("Gold (COMEX)", "$3,774.40", "+2.58%"), ("WTI crude oil (NYMEX, Jan)", "$84.27", "−3.13%")]
+futures_note = "Gold and WTI are late-session prices (about 3:40 p.m. ET), as reported by Yahoo Finance. E-mini stock index and Treasury futures are on the Futures tab of the live board above, and will be listed here from the next daily edition."
 def cls(c): return "up" if c.startswith("+") else ("down" if c.startswith("−") else "")
 board = "".join(f'<tr><td>{n}</td><td>{v}</td><td class="{cls(c)}">{c}</td></tr>' for n, v, c in rows)
+fboard = "".join(f'<tr><td>{n}</td><td>{v}</td><td class="{cls(c)}">{c}</td></tr>' for n, v, c in futures_rows)
 
 markets = head("Markets today", "A daily briefing on stocks, ETFs, crypto, futures, options and rates.") + masthead("/daily/markets/") + f"""
 <main id="main"><section class="wrap page">
@@ -134,6 +144,9 @@ markets = head("Markets today", "A daily briefing on stocks, ETFs, crypto, futur
 <div class="section-head"><p class="section-num">The numbers</p><h2>Where things stood at Thursday's close</h2></div>
 <p class="notice">Stock indexes, the VIX and the 10-year yield are closing levels as reported by Yahoo Finance. Gold and WTI crude are from late in the session (about 3:40 p.m. ET), because sources disagreed on their final settlement. Bitcoin trades around the clock; its figure is from about 6 p.m. ET.</p>
 <table class="board" style="margin-top:20px"><thead><tr><th>Market</th><th>Level</th><th>Change</th></tr></thead><tbody>{board}</tbody></table>
+<h3 style="margin-top:40px">Futures</h3>
+<p class="notice">{futures_note}</p>
+<table class="board" style="margin-top:20px"><thead><tr><th>Contract</th><th>Price</th><th>Change</th></tr></thead><tbody>{fboard}</tbody></table>
 </div></section>
 
 <section class="section"><div class="wrap">
@@ -156,7 +169,7 @@ markets = head("Markets today", "A daily briefing on stocks, ETFs, crypto, futur
 <div class="block"><h3>Futures and commodities</h3><ul>
 <li>Oil fell about 3%: WTI near $85 and Brent near $90, even as Iran resumed attacks in the Strait of Hormuz.</li>
 <li>Gold futures jumped about 2.6% to roughly $3,774 an ounce, as investors looked for safety.</li>
-<li>Nasdaq futures were down 0.7% before the open, then the index recovered during the session.</li>
+<li>E-mini S&amp;P 500 futures traded near 7,370 before the open, down about 0.6% from the prior settlement of 7,414.75. Nasdaq futures were down 0.7%. Both recovered once the session began.</li>
 </ul></div>
 <div class="block"><h3>Rates, options and volatility</h3><ul>
 <li>The 10-year Treasury yield held above 5%, which weighs on richly valued tech stocks.</li>
@@ -176,6 +189,7 @@ markets = head("Markets today", "A daily briefing on stocks, ETFs, crypto, futur
 <div class="sources disclaimer"><p class="section-num">Sources</p><ul>
 <li><a href="https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-crypto-encryption-nvidia-ceo-jensen-huang-173424234.html">Yahoo Finance, live coverage, Dec. 3, 2026</a></li>
 <li><a href="https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-wall-street-s-ai-trade-takes-a-turn-as-cybersecurity-stocks-surge-and-nvidia-ceo-faces-congress/">The Motley Fool, Stock Market Today, Dec. 3, 2026</a></li>
+<li><a href="https://orderflowfutures.com/en/sessions/es/2026-12-03">OrderFlow Futures, S&amp;P 500 futures session, Dec. 3, 2026</a></li>
 </ul>
 <p class="notice">This briefing is information, not investment advice. Prices move quickly; check the live board or your broker before acting.</p></div>
 </div></section></main>""" + FOOT
