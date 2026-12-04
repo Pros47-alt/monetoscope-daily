@@ -23,6 +23,7 @@ table.board{width:100%;border-collapse:collapse;font-size:.92rem}
 .sources{font-size:.85rem}.sources li{margin-bottom:.35em}
 .disclaimer{margin-top:40px}
 .tv{margin:12px 0 0;min-height:80px}
+.jump{display:flex;flex-wrap:wrap;gap:8px 18px;margin:4px 0 16px;font-family:var(--font-mono);font-size:.82rem}.jump a{text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}.jump a:hover{color:var(--rust)}
 .news{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
 .news li{display:grid;grid-template-columns:150px 1fr;gap:6px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
 .news h3{margin:0 0 .35em}.news p{margin:0 0 .5em}
@@ -88,33 +89,66 @@ tape = tv("ticker-tape", {"symbols": [
     "showSymbolLogo": False, "colorTheme": "light", "isTransparent": True,
     "displayMode": "adaptive", "locale": "en"})
 
-overview = tv("market-overview", {
-    "colorTheme": "light", "dateRange": "1D", "showChart": True, "locale": "en",
-    "isTransparent": True, "width": "100%", "height": 520, "plotLineColorGrowing": "#1b3a2b",
-    "plotLineColorFalling": "#8c3b2e", "showSymbolLogo": False,
-    "tabs": [
-        {"title": "Indices", "symbols": [
-            {"s": "FOREXCOM:SPXUSD", "d": "S&P 500"}, {"s": "FOREXCOM:NSXUSD", "d": "Nasdaq 100"},
-            {"s": "FOREXCOM:DJI", "d": "Dow 30"}, {"s": "INDEX:NKY", "d": "Nikkei 225"},
-            {"s": "INDEX:DEU40", "d": "DAX"}, {"s": "FOREXCOM:UKXGBP", "d": "FTSE 100"}]},
-        {"title": "Futures", "symbols": [
-            {"s": "CME_MINI:ES1!", "d": "E-mini S&P 500"}, {"s": "CME_MINI:NQ1!", "d": "E-mini Nasdaq 100"},
-            {"s": "CBOT_MINI:YM1!", "d": "E-mini Dow"}, {"s": "CME_MINI:RTY1!", "d": "E-mini Russell 2000"},
-            {"s": "NYMEX:CL1!", "d": "WTI crude oil"}, {"s": "COMEX:GC1!", "d": "Gold"},
-            {"s": "NYMEX:NG1!", "d": "Natural gas"}, {"s": "CBOT:ZN1!", "d": "10-year T-note"}]},
-        {"title": "ETFs", "symbols": [
-            {"s": "AMEX:SPY", "d": "SPDR S&P 500"}, {"s": "NASDAQ:QQQ", "d": "Invesco QQQ"},
-            {"s": "AMEX:IWM", "d": "iShares Russell 2000"}, {"s": "AMEX:GLD", "d": "SPDR Gold"},
-            {"s": "NASDAQ:TLT", "d": "iShares 20+ Yr Treasury"}, {"s": "AMEX:EEM", "d": "iShares Emerging Markets"}]},
-        {"title": "Crypto", "symbols": [
-            {"s": "BITSTAMP:BTCUSD", "d": "Bitcoin"}, {"s": "BITSTAMP:ETHUSD", "d": "Ether"},
-            {"s": "COINBASE:SOLUSD", "d": "Solana"}, {"s": "BITSTAMP:XRPUSD", "d": "XRP"}]},
-        {"title": "Commodities", "symbols": [
-            {"s": "TVC:GOLD", "d": "Gold"}, {"s": "TVC:SILVER", "d": "Silver"},
-            {"s": "TVC:USOIL", "d": "WTI crude"}, {"s": "TVC:UKOIL", "d": "Brent crude"}]},
-        {"title": "Rates & FX", "symbols": [
-            {"s": "TVC:US10Y", "d": "US 10-year yield"}, {"s": "TVC:DXY", "d": "US dollar index"},
-            {"s": "FX_IDC:EURUSD", "d": "EUR/USD"}, {"s": "FX_IDC:USDZAR", "d": "USD/ZAR"}]}]})
+def S(s, d): return {"s": s, "d": d}
+OV = {"colorTheme": "light", "dateRange": "1D", "showChart": True, "locale": "en",
+      "isTransparent": True, "width": "100%", "height": 560, "plotLineColorGrowing": "#1b3a2b",
+      "plotLineColorFalling": "#8c3b2e", "showSymbolLogo": False, "showFloatingTooltip": True}
+def overview_widget(tabs): return tv("market-overview", dict(OV, tabs=[{"title": t, "symbols": [S(*x) for x in sy]} for t, sy in tabs]))
+
+overview_stocks = overview_widget([
+    ("US", [("FOREXCOM:SPXUSD","S&P 500"),("FOREXCOM:NSXUSD","Nasdaq 100"),("FOREXCOM:DJI","Dow 30"),("CAPITALCOM:US2000","Russell 2000"),("TVC:VIX","VIX volatility")]),
+    ("Europe", [("INDEX:SX5E","Euro Stoxx 50"),("INDEX:DEU40","Germany DAX"),("FOREXCOM:UKXGBP","UK FTSE 100"),("INDEX:CAC40","France CAC 40"),("INDEX:IBEX35","Spain IBEX 35"),("INDEX:SMI","Swiss SMI")]),
+    ("Asia-Pacific", [("INDEX:NKY","Japan Nikkei 225"),("INDEX:HSI","Hong Kong Hang Seng"),("SSE:000001","Shanghai Composite"),("NSE:NIFTY","India Nifty 50"),("ASX:XJO","Australia ASX 200"),("KRX:KOSPI","Korea KOSPI")]),
+    ("Africa & EM", [("JSE:J200","South Africa Top 40"),("EGX:EGX30","Egypt EGX 30"),("BMFBOVESPA:IBOV","Brazil Bovespa"),("BMV:ME","Mexico IPC"),("AMEX:EEM","Emerging markets ETF"),("AMEX:AFK","Africa ETF")]),
+    ("Sectors", [("AMEX:XLK","Technology"),("AMEX:XLF","Financials"),("AMEX:XLE","Energy"),("AMEX:XLV","Health care"),("AMEX:XLI","Industrials"),("AMEX:XLY","Consumer discretionary"),("AMEX:XLP","Consumer staples"),("AMEX:XLU","Utilities")]),
+])
+overview_assets = overview_widget([
+    ("Futures", [("CME_MINI:ES1!","E-mini S&P 500"),("CME_MINI:NQ1!","E-mini Nasdaq 100"),("CBOT_MINI:YM1!","E-mini Dow"),("CME_MINI:RTY1!","E-mini Russell 2000"),("CBOT:ZN1!","10-year T-note"),("CBOT:ZB1!","30-year T-bond"),("CME:6E1!","Euro FX")]),
+    ("Energy", [("NYMEX:CL1!","WTI crude oil"),("TVC:UKOIL","Brent crude"),("NYMEX:NG1!","Natural gas"),("NYMEX:RB1!","Gasoline"),("NYMEX:HO1!","Heating oil")]),
+    ("Metals", [("COMEX:GC1!","Gold"),("COMEX:SI1!","Silver"),("COMEX:HG1!","Copper"),("NYMEX:PL1!","Platinum"),("NYMEX:PA1!","Palladium")]),
+    ("Agriculture", [("CBOT:ZC1!","Corn"),("CBOT:ZW1!","Wheat"),("CBOT:ZS1!","Soybeans"),("ICEUS:KC1!","Coffee"),("ICEUS:CC1!","Cocoa"),("ICEUS:SB1!","Sugar"),("ICEUS:CT1!","Cotton")]),
+    ("Bonds", [("TVC:US02Y","US 2-year yield"),("TVC:US10Y","US 10-year yield"),("TVC:US30Y","US 30-year yield"),("TVC:DE10Y","Germany 10-year"),("TVC:GB10Y","UK 10-year"),("TVC:JP10Y","Japan 10-year")]),
+    ("ETFs", [("AMEX:SPY","SPDR S&P 500"),("NASDAQ:QQQ","Invesco QQQ"),("AMEX:IWM","iShares Russell 2000"),("AMEX:DIA","SPDR Dow"),("AMEX:GLD","SPDR Gold"),("NASDAQ:TLT","iShares 20+ Yr Treasury"),("AMEX:HYG","High-yield bonds"),("AMEX:VNQ","Real estate")]),
+])
+overview_fx = overview_widget([
+    ("Crypto", [("BITSTAMP:BTCUSD","Bitcoin"),("BITSTAMP:ETHUSD","Ether"),("COINBASE:SOLUSD","Solana"),("BITSTAMP:XRPUSD","XRP"),("BINANCE:BNBUSDT","BNB"),("COINBASE:ADAUSD","Cardano"),("COINBASE:DOGEUSD","Dogecoin"),("CRYPTOCAP:TOTAL","Total crypto market cap")]),
+    ("Forex majors", [("FX_IDC:EURUSD","EUR/USD"),("FX_IDC:GBPUSD","GBP/USD"),("FX_IDC:USDJPY","USD/JPY"),("FX_IDC:USDCHF","USD/CHF"),("FX_IDC:AUDUSD","AUD/USD"),("FX_IDC:USDCAD","USD/CAD"),("TVC:DXY","US dollar index")]),
+    ("African currencies", [("FX_IDC:USDZAR","US dollar / SA rand"),("FX_IDC:USDNGN","US dollar / Nigerian naira"),("FX_IDC:USDKES","US dollar / Kenyan shilling"),("FX_IDC:USDGHS","US dollar / Ghanaian cedi"),("FX_IDC:USDEGP","US dollar / Egyptian pound"),("FX_IDC:EURXAF","Euro / CFA franc (XAF)"),("FX_IDC:USDXOF","US dollar / CFA franc (XOF)")]),
+    ("Emerging FX", [("FX_IDC:USDCNY","USD/CNY"),("FX_IDC:USDINR","USD/INR"),("FX_IDC:USDBRL","USD/BRL"),("FX_IDC:USDMXN","USD/MXN"),("FX_IDC:USDTRY","USD/TRY")]),
+])
+heat_stocks = tv("stock-heatmap", {"exchanges": [], "dataSource": "SPX500", "grouping": "sector", "blockSize": "market_cap_basic",
+    "blockColor": "change", "locale": "en", "symbolUrl": "", "colorTheme": "light", "hasTopBar": True, "isDataSetEnabled": True,
+    "isZoomEnabled": True, "hasSymbolTooltip": True, "isMonoSize": False, "width": "100%", "height": 520})
+heat_crypto = tv("crypto-coins-heatmap", {"dataSource": "Crypto", "blockSize": "market_cap_calc", "blockColor": "change",
+    "locale": "en", "symbolUrl": "", "colorTheme": "light", "hasTopBar": True, "isDataSetEnabled": True, "isZoomEnabled": True,
+    "hasSymbolTooltip": True, "isMonoSize": False, "width": "100%", "height": 460})
+fx_cross = tv("forex-cross-rates", {"width": "100%", "height": 400, "currencies": ["EUR","USD","JPY","GBP","CHF","AUD","CAD","ZAR"],
+    "isTransparent": True, "colorTheme": "light", "locale": "en"})
+screener = tv("screener", {"width": "100%", "height": 560, "defaultColumn": "overview", "defaultScreen": "most_capitalized",
+    "market": "america", "showToolbar": True, "colorTheme": "light", "locale": "en", "isTransparent": True})
+calendar = tv("events", {"colorTheme": "light", "isTransparent": True, "width": "100%", "height": 520, "locale": "en",
+    "importanceFilter": "0,1", "countryFilter": "us,eu,gb,jp,cn,za,ng,ke,eg"})
+newsfeed = tv("timeline", {"feedMode": "all_symbols", "isTransparent": True, "displayMode": "regular", "width": "100%",
+    "height": 520, "colorTheme": "light", "locale": "en"})
+chart = tv("advanced-chart", {"width": "100%", "height": 600, "symbol": "FOREXCOM:SPXUSD", "interval": "1", "timezone": "America/New_York",
+    "theme": "light", "style": "1", "locale": "en", "allow_symbol_change": True, "calendar": False, "hide_volume": False,
+    "support_host": "https://www.tradingview.com"})
+
+LIVE = f"""
+<p class="section-num">Live board</p>
+<nav class="jump" aria-label="Markets sections"><a href="#stocks">Stocks</a><a href="#assets">Futures, commodities, bonds, ETFs</a><a href="#fx">Crypto and forex</a><a href="#heatmaps">Heatmaps</a><a href="#chart">Live chart</a><a href="#screener">Screener</a><a href="#calendar">Calendar</a><a href="#news">Headlines</a><a href="#briefing">Today's briefing</a></nav>
+<p class="notice">Prices update on their own. Crypto and forex move close to real time. Exchange-traded stocks, ETFs and futures are typically delayed 10 to 20 minutes, because second-by-second exchange data needs a paid licence. Data courtesy of TradingView.</p>
+{tape}
+</section>
+<section class="section" id="stocks"><div class="wrap"><div class="section-head"><p class="section-num">Stocks</p><h2>Global indices and sectors</h2></div>{overview_stocks}</div></section>
+<section class="section" id="assets"><div class="wrap"><div class="section-head"><p class="section-num">Futures, commodities, bonds, ETFs</p><h2>Everything that isn't a single stock</h2></div>{overview_assets}</div></section>
+<section class="section" id="fx"><div class="wrap"><div class="section-head"><p class="section-num">Crypto and forex</p><h2>Coins, majors and African currencies</h2></div>{overview_fx}<h3 style="margin-top:32px">Cross rates</h3>{fx_cross}</div></section>
+<section class="section" id="heatmaps"><div class="wrap"><div class="section-head"><p class="section-num">Heatmaps</p><h2>Where the money moved</h2></div><h3>S&amp;P 500 by sector</h3>{heat_stocks}<h3 style="margin-top:32px">Crypto</h3>{heat_crypto}</div></section>
+<section class="section" id="chart"><div class="wrap"><div class="section-head"><p class="section-num">Live chart</p><h2>Any market, minute by minute</h2><p class="meta">Type any symbol in the box at the top left of the chart to switch markets.</p></div>{chart}</div></section>
+<section class="section" id="screener"><div class="wrap"><div class="section-head"><p class="section-num">Screener</p><h2>Find movers</h2></div>{screener}</div></section>
+<section class="section" id="calendar"><div class="wrap"><div class="section-head"><p class="section-num">Economic calendar</p><h2>What's coming</h2></div>{calendar}</div></section>
+<section class="section" id="news"><div class="wrap"><div class="section-head"><p class="section-num">Headlines</p><h2>Market news as it breaks</h2></div>{newsfeed}</div></section>
+<section class="wrap" style="padding:0">"""
 
 rows = [("S&P 500", "7,405.98", "+0.06%"), ("Dow 30", "51,156.87", "−0.20%"),
         ("Nasdaq Composite", "24,773.02", "+0.34%"), ("Russell 2000", "2,778.70", "−0.09%"),
@@ -134,10 +168,7 @@ markets = head("Markets today", "A daily briefing on stocks, ETFs, crypto, futur
 <p class="dek">One page, every trading day: what moved in stocks, ETFs, crypto, futures, options and rates, and why it matters for your money.</p>
 <div class="dateline"><span class="meta">Thursday, December 3, 2026</span><span class="badge badge--closed">Today's edition</span></div>
 
-<p class="section-num">Live board</p>
-<p class="meta">Quotes update on their own, delayed, courtesy of TradingView. The briefing below is written once a day.</p>
-{tape}
-{overview}
+{LIVE}
 </section>
 
 <section class="section"><div class="wrap">
@@ -150,7 +181,7 @@ markets = head("Markets today", "A daily briefing on stocks, ETFs, crypto, futur
 </div></section>
 
 <section class="section"><div class="wrap">
-<div class="section-head"><p class="section-num">The briefing</p><h2>What moved, and why</h2></div>
+<div class="section-head" id="briefing"><p class="section-num">The briefing</p><h2>What moved, and why</h2></div>
 <div class="grid">
 <div class="block"><h3>Stocks</h3><ul>
 <li>The indexes ended roughly flat: the Dow slipped 0.2% while the Nasdaq recovered from early losses to close up 0.3%.</li>
@@ -176,6 +207,20 @@ markets = head("Markets today", "A daily briefing on stocks, ETFs, crypto, futur
 <li>The VIX, Wall Street's gauge of expected volatility priced from S&amp;P 500 options, sat near 18.7, far below the reading of 40 it hit on November 20.</li>
 <li>A quarter-point Federal Reserve rate hike is widely expected on December 9.</li>
 </ul></div>
+<div class="block"><h3>Global markets</h3><ul>
+<li>Europe: the STOXX 600 closed slightly higher at 656.67, its sixth straight gain and longest winning streak since August. Defence stocks rose 2.1% and tech 1.7%, while banks and insurers fell. Germany's DAX ended at 25,911.32 and the FTSE 100 at 10,952.16.</li>
+<li>Asia: Japan's Nikkei 225 was up 0.5% at 60,633 in Thursday trading and Australia's ASX 200 rose 0.9%. Chinese shares lagged, with the MSCI China index down 0.7%.</li>
+<li>The European Central Bank is widely expected to raise rates by a quarter point at its December 17 meeting.</li>
+</ul></div>
+<div class="block"><h3>Forex and currencies</h3><ul>
+<li>The US dollar index rose 0.26% to 105.03 in the New York afternoon, after touching its highest level since March 2025, as the crypto selloff drove demand for safety.</li>
+<li>The euro fell to about $1.081, its lowest since April 2025, and the pound to about $1.297. The yen held near 160.7 per dollar, while Japan and the US said they would keep in close contact on currencies.</li>
+<li>African currencies: see the African currencies tab on the live board for the rand, naira, shilling, cedi, Egyptian pound and CFA franc.</li>
+</ul></div>
+<div class="block"><h3>Bonds</h3><ul>
+<li>The US 10-year Treasury yield eased to about 5.02% in the afternoon after strong data: jobless claims fell to 181,000 and the ISM services index rose to 55.8.</li>
+<li>Overseas, Germany's 10-year Bund yield rose to about 3.35% and Japan's 10-year yield climbed to about 2.73% in morning trading.</li>
+</ul></div>
 <div class="block"><h3>ETFs</h3><ul>
 <li>Broad index funds such as SPY and QQQ followed their indexes: flat for the S&amp;P 500, slightly up for the Nasdaq 100.</li>
 <li>Gold funds benefited from the jump in gold. See the ETF tab on the live board for current prices.</li>
@@ -189,6 +234,9 @@ markets = head("Markets today", "A daily briefing on stocks, ETFs, crypto, futur
 <div class="sources disclaimer"><p class="section-num">Sources</p><ul>
 <li><a href="https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-crypto-encryption-nvidia-ceo-jensen-huang-173424234.html">Yahoo Finance, live coverage, Dec. 3, 2026</a></li>
 <li><a href="https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-wall-street-s-ai-trade-takes-a-turn-as-cybersecurity-stocks-surge-and-nvidia-ceo-faces-congress/">The Motley Fool, Stock Market Today, Dec. 3, 2026</a></li>
+<li><a href="https://www.brecorder.com/news/40452043/europes-stoxx-600-ends-slightly-higher">Business Recorder (Reuters), Europe's STOXX 600 ends slightly higher, Dec. 3, 2026</a></li>
+<li><a href="https://www.home.saxo/en-ch/content/articles/morning-brew/morning-brew-december-3-2026-03122026">Saxo, Morning Brew, Dec. 3, 2026</a></li>
+<li><a href="https://thelibraryestate.com/forex-new-york-afternoon-update-dollar-extends-six-day-run-as-crypto-selloff-fuels-safe-haven-demand-dec-3-2026/">Forex New York afternoon update (citing Reuters), Dec. 3, 2026</a></li>
 <li><a href="https://orderflowfutures.com/en/sessions/es/2026-12-03">OrderFlow Futures, S&amp;P 500 futures session, Dec. 3, 2026</a></li>
 </ul>
 <p class="notice">This briefing is information, not investment advice. Prices move quickly; check the live board or your broker before acting.</p></div>
