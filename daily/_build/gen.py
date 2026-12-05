@@ -155,21 +155,30 @@ rows = [("S&P 500", "7,297.07", "−1.47%"), ("Dow 30", "50,760.79", "−0.77%")
         ("VIX (volatility)", "19.99", "+8.29%"), ("2-year Treasury yield", "4.788%", "−7.5 bp"),
         ("10-year Treasury yield", "5.004%", "−7.2 bp"), ("30-year Treasury yield (9:23 a.m. ET)", "5.386%", "−3 bp"),
         ("US dollar index", "104.86", "−0.22%"),
-        ("Bitcoin (24-hour change)", "$49,247", "−5.2%")]
+        ("Bitcoin (Saturday, about 12:56 p.m. ET)", "$44,600", "−25% (week)"),
+        ("Ether (Saturday, about 8:06 a.m. ET)", "$1,274", "−19.2% (24h)")]
 # Futures: (contract, level, change). Use settlement prices where available; say otherwise in futures_note.
-futures_rows = [("WTI crude oil (NYMEX, Jan 2027)", "$83.15", "−1.43%"),
+futures_rows = [("E-mini S&amp;P 500 (CME, Dec 2026)", "Level not given", "−1.56%"),
+                ("E-mini Nasdaq 100 (CME, Dec 2026)", "Level not given", "−2.67%"),
+                ("10-year Treasury note (CBOT, Mar 2027)", "Level not given", "+12 ticks"),
+                ("WTI crude oil (NYMEX, Jan 2027)", "$83.15", "−1.43%"),
                 ("Brent crude oil (ICE, Feb 2027)", "$91.63", "−1.41%"),
                 ("RBOB gasoline (NYMEX, Jan 2027)", "$2.4644/gal", "−1.93%"),
                 ("Ultra-low sulfur diesel (NYMEX, Jan 2027)", "$3.4600/gal", "−3.62%"),
                 ("Gold (COMEX, about 2:10 p.m. ET)", "$3,791.70", "+0.55%"),
+                ("Silver (spot, not futures)", "$46.36", "+0.94%"),
+                ("Copper (COMEX)", "$5.6765/lb", "−0.11%"),
                 ("Natural gas (NYMEX, Jan 2027, 9:41 a.m. ET)", "$3.606", "−1.5%"),
                 ("Corn (CBOT, Mar 2027)", "$4.60¼", "−4¾¢"),
                 ("Soybeans (CBOT, Jan 2027)", "$12.58", "−4¢"),
                 ("Hard red winter wheat (KC, Mar 2027)", "$6.27", "−6¼¢")]
-futures_note = ("WTI, Brent, gasoline and diesel are Friday settlements (DTN, 3:18 p.m. CT). Corn, soybeans and wheat are Friday closes (DTN, 1:59 p.m. CT). "
-                "Gold is a late-session quote from Yahoo Finance at about 2:10 p.m. ET, not a settlement, and sources disagreed on Thursday's gold settlement. "
+futures_note = ("All figures are from Friday, December 4; futures markets are closed for the weekend. "
+                "E-mini S&amp;P 500 and Nasdaq 100 changes and the 10-year note move are Friday closing changes from Barchart, which did not give the price levels. "
+                "WTI, Brent, gasoline and diesel are Friday settlements (DTN, 3:18 p.m. CT). Corn, soybeans and wheat are Friday closes (DTN, 1:59 p.m. CT). "
+                "Gold is a late-session COMEX quote from Yahoo Finance at about 2:10 p.m. ET, not a settlement; MetalCharts put spot gold at $3,794.59 (+1.64%) at the 5 p.m. New York close. "
+                "Silver is a spot price and copper a COMEX futures close from MetalCharts, which did not name the copper contract month. "
                 "Natural gas is an intraday quote from 9:41 a.m. ET; no settlement was available. "
-                "We could not source Friday prices for the E-mini S&amp;P 500, Nasdaq 100, Dow and Russell 2000 contracts, 10-year Treasury note futures, or COMEX silver and copper; "
+                "We could not source the E-mini Dow and E-mini Russell 2000 contracts; "
                 "see the Futures tab on the live board above for current quotes.")
 def cls(c): return "up" if c.startswith("+") else ("down" if c.startswith("−") else "")
 board = "".join(f'<tr><td>{n}</td><td>{v}</td><td class="{cls(c)}">{c}</td></tr>' for n, v, c in rows)
@@ -180,14 +189,14 @@ markets = head("Markets today", "A daily briefing on stocks, ETFs, crypto, futur
 <p class="section-num">Daily briefing</p>
 <h1>Markets today</h1>
 <p class="dek">One page, every trading day: what moved in stocks, ETFs, crypto, futures, options and rates, and why it matters for your money.</p>
-<div class="dateline"><span class="meta">Friday, December 4, 2026</span><span class="badge badge--closed">Today's edition</span></div>
+<div class="dateline"><span class="meta">Saturday, December 5, 2026</span><span class="badge badge--closed">Weekend edition: markets closed, Friday figures</span></div>
 
 {LIVE}
 </section>
 
 <section class="section"><div class="wrap">
 <div class="section-head"><p class="section-num">The numbers</p><h2>Where things stood at Friday's close</h2></div>
-<p class="notice">Stock indexes are Friday closing levels (AP, via a closing report); the Russell 2000 and VIX are closes reported by ad-hoc-news. The 2-year and 10-year yields are from the European close (investingLive) and the 30-year from 9:23 a.m. ET (StoneX). The dollar index is the Reuters New York close. Bitcoin trades around the clock; its figure is CoinMarketCap's Friday reading, while other sources put it between about $45,900 and $48,400 at different times of day.</p>
+<p class="notice">Stock indexes are Friday closing levels (AP, via a closing report); the Russell 2000 and VIX are closes reported by ad-hoc-news. The 2-year and 10-year yields are from the European close (investingLive) and the 30-year from 9:23 a.m. ET (StoneX). The dollar index is the Reuters New York close. Barchart put the 10-year yield at 5.014% at the close; we kept the investingLive figure. Stock, bond and currency markets are closed for the weekend, so these are Friday's figures. Crypto trades around the clock and was refreshed on Saturday: bitcoin is CoinDesk's Saturday afternoon figure and ether is a Coinbase price reported by The Company Chronicle at about 8:06 a.m. ET; prices swung by thousands of dollars during the day.</p>
 <table class="board" style="margin-top:20px"><thead><tr><th>Market</th><th>Level</th><th>Change</th></tr></thead><tbody>{board}</tbody></table>
 <h3 style="margin-top:40px">Futures</h3>
 <p class="notice">{futures_note}</p>
@@ -205,20 +214,21 @@ markets = head("Markets today", "A daily briefing on stocks, ETFs, crypto, futur
 <li>Anthropic will join the Nasdaq-100 before the open on December 21.</li>
 </ul></div>
 <div class="block"><h3>Crypto</h3><ul>
-<li>Bitcoin fell below $50,000 for the first time since 2024 and briefly traded near $45,900, down about 13% in 24 hours, before recovering to about $49,200 (CoinMarketCap). It has lost all its gains since US spot bitcoin ETFs launched in January 2024.</li>
-<li>Ether traded near $1,540, down 2.4% over 24 hours. The total crypto market was worth about $1.79 trillion, and CoinMarketCap's fear and greed index fell to 4 out of 100, its lowest in over three years.</li>
-<li>Worries about quantum computers breaking crypto's encryption remain the main driver. Ethereum developers shelved a planned feature to focus on quantum-resistant signatures. Holders booked a record $4 billion in realized losses on Thursday (Glassnode).</li>
-<li>Expected bitcoin volatility, measured by Deribit's DVOL index, jumped to 95.6 from 45.6 two days earlier, its highest since the FTX collapse in 2022.</li>
+<li>The sell-off deepened over the weekend. Bitcoin fell to about $40,900 early Saturday, its weakest since January 2024 and roughly half its level a month ago, before rebounding to about $44,600 by Saturday afternoon (CoinDesk). It is down about 25% on the week.</li>
+<li>Ether traded near $1,274 early Saturday, down about 19% over 24 hours. CoinGlass counted more than $4.48 billion of crypto positions liquidated in 24 hours, $3.66 billion of them bets on rising prices.</li>
+<li>The trigger remains fear that advances in AI and quantum computing could weaken the encryption that secures crypto wallets, after an NSA warning earlier in the week. On Saturday OpenAI and Anthropic said in a joint statement that the weaknesses their researchers found "have always existed," do not affect NIST's post-quantum standards and are not an immediate threat to the public; bitcoin bounced after the statement.</li>
+<li>Standard Chartered cut its end-2026 bitcoin target to $60,000 from $100,000. Crypto stocks fell on Friday: Coinbase about 6% and MARA Holdings nearly 13%.</li>
 </ul></div>
 <div class="block"><h3>Futures and commodities</h3><ul>
 <li>Oil settled lower for a second day on swelling US supply and the payrolls miss: January WTI at $83.15 (−1.4%) and February Brent at $91.63 (−1.4%).</li>
 <li>Gold swung widely: it fell as low as about $3,630 before the jobs data, then rebounded as Treasury yields dropped, with COMEX futures near $3,792 in the afternoon.</li>
 <li>Grains eased: March corn closed at $4.60¼ (−4¾¢) and January soybeans at $12.58 (−4¢). Copper fell 1.6% on the London Metal Exchange to $12,229 a tonne.</li>
-<li>We could not source Friday settlements for the E-mini stock index futures or Treasury note futures; see the Futures tab on the live board for current quotes.</li>
+<li>Stock index futures tracked the cash market lower: December E-mini S&amp;P 500 futures fell 1.56% and E-mini Nasdaq 100 futures 2.67% (Barchart). March 10-year Treasury note futures rose 12 ticks as yields fell.</li>
+<li>Silver rose 0.9% to $46.36 an ounce in spot trading, and COMEX copper slipped 0.1% to $5.6765 a pound (MetalCharts).</li>
 </ul></div>
 <div class="block"><h3>Rates, options and volatility</h3><ul>
 <li>The VIX, Wall Street's gauge of expected volatility priced from S&amp;P 500 options, rose 8.3% to 19.99.</li>
-<li>Despite the weak jobs data, traders still fully expect a quarter-point Federal Reserve hike on Wednesday, December 9, which would lift the fed funds range to 4.00% to 4.25%. Reuters said the report dampened bets on further hikes next year.</li>
+<li>Despite the weak jobs data, traders still fully expect a quarter-point Federal Reserve hike on Wednesday, December 9, which would lift the fed funds range to 4.00% to 4.25%. Reuters said the report dampened bets on further hikes next year. Barchart said markets price a 100% chance of the December hike and two more quarter-point hikes in 2027.</li>
 </ul></div>
 <div class="block"><h3>Global markets</h3><ul>
 <li>Europe: the STOXX 600 closed flat after a solid week. Germany's DAX rose 0.4%, the FTSE 100 0.5%, and France's CAC 40 fell 0.2%. Chip stocks such as ASML, ASM International and Soitec fell on the OpenAI report, while defensive names like Unilever, AstraZeneca and Nestlé gained.</li>
@@ -230,11 +240,11 @@ markets = head("Markets today", "A daily briefing on stocks, ETFs, crypto, futur
 <div class="block"><h3>Forex and currencies</h3><ul>
 <li>The dollar index slipped 0.22% to 104.86 at the New York close after the payrolls miss, but still notched its sixth straight weekly gain, up about 1%.</li>
 <li>The euro rose to $1.0834 and the pound to $1.2988. The yen ended near 160.64 per dollar after touching 161.13; Japan and the US agreed to keep in close contact, but no intervention was confirmed.</li>
-<li>South Africa's rand weakened about 1% to 17.55 per dollar in early trade on caution before the US data. We could not source a verified naira rate today; see the African currencies tab on the live board for the naira, shilling, cedi, Egyptian pound and CFA franc.</li>
+<li>South Africa's rand weakened about 1% to 17.55 per dollar in early trade on caution before the US data. Nigeria's naira closed at ₦1,384 per dollar on the official NFEM window on Wednesday, December 2, the latest close we could verify, against about ₦1,457 on the parallel market on Thursday. See the African currencies tab on the live board for the shilling, cedi, Egyptian pound and CFA franc.</li>
 </ul></div>
 <div class="block"><h3>Bonds</h3><ul>
 <li>Treasury yields fell after the jobs report. At the European close the 2-year yield was 4.788% (−7.5 basis points) and the 10-year 5.004% (−7.2 bp). The 30-year was 5.386% (−3 bp) at 9:23 a.m. ET.</li>
-<li>South Africa's 2035 government bond yield rose 2 basis points to 8.63% in early trade. We could not source Friday closes for German, UK and Japanese 10-year yields.</li>
+<li>South Africa's 2035 government bond yield rose 2 basis points to 8.63% in early trade. In Europe, Germany's 10-year Bund yield fell 7.0 basis points to 3.229% and the UK 10-year gilt yield 8.0 bp to 5.179% (Barchart). We could not source a Japanese 10-year yield.</li>
 </ul></div>
 <div class="block"><h3>ETFs</h3><ul>
 <li>Spot bitcoin funds tracked the crash: iShares Bitcoin Trust fell about 7.2% and Fidelity's bitcoin fund 7.0%; iShares Ethereum Trust lost 4.8%. US spot bitcoin ETFs saw $715.6 million of net outflows on Thursday (SoSoValue).</li>
@@ -266,6 +276,12 @@ markets = head("Markets today", "A daily briefing on stocks, ETFs, crypto, futur
 <li><a href="https://coinmarketcap.com/academy/article/crypto-news-today-dec-4-2026">CoinMarketCap, crypto news today, Dec. 4, 2026</a></li>
 <li><a href="https://www.coindesk.com/markets/2026/12/04/bitcoin-adds-to-plunge-falling-under-usd50-000-for-first-time-in-nearly-three-years">CoinDesk, bitcoin falls under $50,000, Dec. 4, 2026</a></li>
 <li><a href="https://www.fool.com/coverage/stock-market-today/2026/12/04/crypto-market-today-dec-4-bitcoin-crashes-below-usd50-000-for-the-first-time-since-2024-as-quantum-fears-deepen-crypto-winter/">The Motley Fool, Crypto Market Today, Dec. 4, 2026</a></li>
+<li><a href="https://www.coindesk.com/markets/2026/12/05/bitcoin-rebounds-to-usd44-600-as-openai-anthropic-downplay-encryption-threat">CoinDesk, Bitcoin rebounds to $44,600 as OpenAI, Anthropic downplay encryption threat, Dec. 5, 2026</a></li>
+<li><a href="https://finance.yahoo.com/markets/crypto/articles/bitcoin-briefly-falls-below-41-181600450.html">Yahoo Finance (CryptoProwl), Bitcoin briefly falls below $41,000, Dec. 5, 2026</a></li>
+<li><a href="https://thecompanychronicle.com/story/crypto-prices-today-december-5-2026">The Company Chronicle, crypto prices today, Dec. 5, 2026</a></li>
+<li><a href="https://www.nasdaq.com/articles/stocks-end-sharply-lower-tech-worries-and-weak-us-payrolls">Barchart via Nasdaq, Stocks end sharply lower on tech worries and weak US payrolls, Dec. 4, 2026</a></li>
+<li><a href="https://metalcharts.org/market-report/2026-12-04">MetalCharts, metals market report, Dec. 4, 2026</a></li>
+<li><a href="https://www.withinnigeria.com/2026/12/03/dollar-to-naira-today-december-3-2026-official-nfem-cbn-and-black-market-rates/">WithinNigeria, dollar to naira rates, Dec. 3, 2026</a></li>
 <li><a href="https://www.newsquawk.com/headlines/week-in-focus-december-7-11th-2026---highlights-include-fomc-us-cpi-rba-rbnz-snb-boc-and-uk-gdp">Newsquawk, Week in Focus, Dec. 7 to 11, 2026</a></li>
 <li><a href="https://www.earningswhispers.com/calweek/20261207">Earnings Whispers, earnings calendar, week of Dec. 7, 2026</a></li>
 </ul>
@@ -356,34 +372,34 @@ write("wisdom/index.html", wisdom)
 
 # ---------------- Africa ----------------
 news = [
- ("Dec 1, 2026", "South Africa", "South Africa's economy returns to growth",
-  "GDP grew 0.4% in the third quarter after a 0.1% contraction in the second, and was 1.1% higher than a year earlier, Statistics South Africa said. Household spending, finance and trade drove the rebound, while mining shrank 5.9%, led by platinum group metals, iron ore and coal.",
-  "Watch: the Reserve Bank held its rate at 7.25% in November but said it will not hesitate to raise rates if needed, with inflation above 5% against a 3% target. Its next decision is January 28.",
-  "Rio Times", "https://www.riotimesonline.com/south-africa-gdp-q3-2026-growth-mining-drag"),
- ("Dec 3, 2026", "Kenya · Nigeria · Rwanda · Senegal · South Africa", "African Development Bank sets aside up to $250 million for green transport",
-  "The AfDB approved up to $250 million of its own resources for a Green Mobility Financing Facility, aiming to mobilise nearly $600 million for electric buses, electric two- and three-wheelers, charging and battery-swapping networks, and local assembly. Pilots are planned in Kenya, Nigeria, Rwanda, Senegal and South Africa, plus Morocco.",
-  "Why it matters: financing for electric motorbike and bus fleets is a growing opportunity for local assemblers, operators and lenders.",
-  "fundsforNGOs News", "https://news.fundsforngos.org/2026/12/03/afdb-earmarks-up-to-250-million-green-mobility-financing-facility-for-africa/"),
- ("Dec 2, 2026", "Ethiopia", "AfDB approves $135.6 million to support Ethiopia's reforms",
-  "The package combines an $83.2 million concessional loan with $52.4 million in grants. It is budget support for Ethiopia's Homegrown Economic Reform Agenda 2.0, covering tax collection, spending and debt transparency, with a goal of cutting urban youth unemployment from 26.5% to 24% by 2027.",
-  "Why it matters: Ethiopia's reforms, including its currency liberalisation, are opening one of Africa's largest economies to more private investment.",
-  "allAfrica (AfDB)", "https://allafrica.com/stories/202612020399.html"),
- ("Dec 1, 2026", "Ethiopia · South Africa · Mozambique · Tanzania", "EIB backs Vodacom network expansion with €433 million",
-  "The European Investment Bank package for Vodafone and Vodacom combines a €350 million loan with an €83 million European Commission grant to expand networks in Ethiopia, South Africa, Mozambique and Tanzania, among other markets. In the same review, South Africa's Transnet port authority put about R17 billion of Richards Bay liquid bulk terminal concessions on the table.",
-  "Why it matters: mobile networks carry Africa's mobile money and digital services, and port concessions invite private operators into South African logistics.",
-  "Infrastructure Consortium for Africa", "https://www.icafrica.org/en/news-events/infrastructure-news/article/02-december-2026-daily-review-of-infrastructure-financing-and-investment-in-africa-672806/"),
- ("Dec 2, 2026", "South Africa · Nigeria · Pan-African", "African startups raised $327 million in November",
-  "Launch Base Africa counted $326.84 million across 29 deals. South African payments firm Yoco's $100 million credit facility from Victory Park Capital made up nearly a third. South Africa and Nigeria had six deals each, and in at least six deals the backer was a company in a related business.",
-  "Why it matters: debt and strategic investors are filling the gap left by slower venture capital, which favours startups with steady revenue.",
-  "Launch Base Africa", "https://launchbaseafrica.com/2026/12/02/strategic-investors-claim-a-growing-share-of-african-tech-deals-november-recap/"),
- ("Dec 3, 2026", "Pan-African", "EBRD puts up to $75 million into a $1 billion private equity fund",
-  "The European Bank for Reconstruction and Development committed up to $75 million to African Development Partners IV, managed by Development Partners International. The fund targets about $1 billion and invests in Kenya, Côte d'Ivoire and Nigeria as well as Egypt and Morocco.",
-  "Sectors in focus: consumer and retail, healthcare and education, financial services and fintech, industry and agriculture, and digital infrastructure.",
-  "Techweez", "https://techweez.com/2026/12/03/ebrd-75-million-african-private-equity-kenya/"),
- ("Dec 1, 2026", "Kenya", "Kenyan inflation breaks the central bank's target",
-  "Annual inflation rose to 7.6% in November from 7.3% in October, above the Central Bank of Kenya's 2.5% to 7.5% range for the first time in more than three years. Food and housing costs drove the rise.",
-  "Watch: a possible rate response from the central bank, and pressure on household budgets.",
-  "BusinessDay", "https://businessday.ng/africa/article/africa-finance-in-brief-dangotes-cross-border-ipo-inflation-pressures-and-banking-consolidation/"),
+ ("Dec 4, 2026", "Nigeria", "Nigeria lines up a Eurobond after its fastest growth in five years",
+  "Nigeria could sell Eurobonds as soon as this month, targeting yields of 7.5% to 8% on five- to ten-year bonds, after lawmakers approved $7.7 billion of external borrowing. Its last sale, in November 2025, raised $2.35 billion at yields near 9%. Third-quarter GDP grew 4.99% from a year earlier, the fastest pace in five years.",
+  "Why it matters: a cheaper Eurobond would signal improving investor confidence in Nigeria and could ease pressure on the naira, which closed near ₦1,384 per dollar on the official window this week.",
+  "Frontier Markets News (citing Bloomberg and BusinessFront)", "https://www.frontiermarkets.co/frontier-markets-news-december-4th-2026/"),
+ ("Dec 4, 2026", "Nigeria", "Dangote Refinery shares slip back toward their offer price",
+  "Shares in Dangote Refinery fell as low as ₦525.70, just above the ₦525 paid in the share sale, after jumping as much as 30% on their first day of trading. Separately, the Central Bank of Nigeria split foreign-currency dealers into three tiers from December 2, with minimum share capital of ₦20 billion or ₦10 billion for non-bank dealers.",
+  "Why it matters: the share price is a test of local investors' appetite for large share sales.",
+  "BusinessTech Africa", "https://www.businesstechafrica.co.za/article/breaking-news-today-friday-4-december-2026"),
+ ("Dec 2, 2026", "Kenya", "Kenya starts commercial oil production and opens new IMF talks",
+  "Gulf Energy plans an initial 20,000 barrels a day, rising to 50,000, with a first 600,000-barrel export cargo from Mombasa targeted for March 2027. At the same time, talks with the IMF opened in Nairobi with public debt at Ksh13.5 trillion ($103.7 billion) and revenue Ksh58.2 billion below target.",
+  "Watch: whether oil revenue and a new IMF programme ease Kenya's debt pressure, with inflation now above the central bank's target range.",
+  "Frontier Markets News (citing Reuters and People Daily)", "https://www.frontiermarkets.co/frontier-markets-news-december-4th-2026/"),
+ ("Dec 4, 2026", "Kenya", "Court orders an 85% cut in call connection fees; Nairobi bourse eyes stablecoins",
+  "Kenya's High Court ordered the fee telecoms pay to connect calls to rival networks cut from 0.41 to 0.06 shillings a minute. Safaricom is most affected and Bloomberg Intelligence expects an appeal, while Airtel Kenya, Equitel and Telkom Kenya could gain. The Nairobi Securities Exchange also signed an agreement with Circle to explore USDC and its Arc blockchain for market infrastructure. Kenya's Stanbic PMI rose to 53.6, an 11-month high.",
+  "Why it matters: lower fees cut into Safaricom's income from rival networks and could help smaller operators compete, if the ruling survives an appeal.",
+  "BusinessTech Africa", "https://www.businesstechafrica.co.za/article/breaking-news-today-friday-4-december-2026"),
+ ("Dec 4, 2026", "South Africa", "Electric fleet firm Valternative raises R737 million; Remgro backs Stitch",
+  "Durban-based Valternative raised R737 million (about $42.4 million) in equity and growth capital led by Standard Bank Group and Convergence Partners Energy Finance, and plans to reach 3,000 electric cars and 3,000 e-motorbikes by the end of 2027. Payments firm Stitch took a strategic investment from Remgro's venture arm Invenfin, terms undisclosed. South Africa's private-sector PMI slipped to 48.8 in November.",
+  "Why it matters: banks and energy funds are now financing electric fleets directly, alongside the AfDB's new $250 million green mobility facility announced this week.",
+  "BusinessTech Africa", "https://www.businesstechafrica.co.za/article/breaking-news-today-friday-4-december-2026"),
+ ("Dec 1, 2026", "Ghana", "Ghana caps transactions after cyberattacks on banks",
+  "The Bank of Ghana cut daily transaction limits on bank accounts and mobile money wallets after confirming cyberattacks that caused outages at GCB Bank, Fidelity Bank and Access Bank. It said deposits were not compromised. Mobile money handled about 1.1 billion transactions worth GH¢552.1 billion ($46 billion) in October.",
+  "Watch: how quickly limits are lifted, since mobile money is central to Ghana's payments and small businesses.",
+  "Frontier Markets News (citing BBC, Bloomberg and the Bank of Ghana)", "https://www.frontiermarkets.co/frontier-markets-news-december-4th-2026/"),
+ ("Dec 3, 2026", "Botswana", "Bank of Botswana holds its rate at 5.5%",
+  "The central bank kept its benchmark rate at 5.5% for a fourth straight meeting. Inflation eased to 7.6% in October but remains above its 3% to 6% target.",
+  "Watch: inflation is above target across much of the region, including Kenya and South Africa, keeping rate hikes on the table.",
+  "BusinessTech Africa", "https://www.businesstechafrica.co.za/article/breaking-news-today-friday-4-december-2026"),
 ]
 news_html = "".join(
     f'<li><div><p class="meta">{d}</p><span class="badge badge--building">{c}</span></div>'
@@ -395,17 +411,17 @@ africa = head("Africa", "Business and investment opportunities and news across s
 <p class="section-num">Africa desk</p>
 <h1>Business and investment in Africa</h1>
 <p class="dek">News, deals and opportunities across the continent, with a focus on sub-Saharan Africa.</p>
-<div class="dateline"><span class="meta">Updated Friday, December 4, 2026</span></div>
+<div class="dateline"><span class="meta">Updated Saturday, December 5, 2026</span></div>
 <ol class="news">{news_html}</ol>
 </section>
 
 <section class="section"><div class="wrap">
 <div class="section-head"><p class="section-num">Opportunities</p><h2>Where the money is going</h2></div>
 <div class="grid">
-<div class="block"><h3>Development finance</h3><p>The African Development Bank and the European Investment Bank committed fresh money this week to green transport, telecoms and Ethiopia's reforms. These programmes often create contracts and co-financing openings for local firms.</p></div>
-<div class="block"><h3>Private equity and venture</h3><p>Development lenders are backing funds that invest in consumer goods, healthcare, fintech and agriculture, while startups are leaning more on credit facilities and strategic investors, as Yoco's $100 million deal shows.</p></div>
-<div class="block"><h3>Infrastructure</h3><p>Electric mobility, mobile networks and South Africa's port concessions are areas where public money is drawing in private operators.</p></div>
-<div class="block"><h3>Risks to weigh</h3><p>A weaker rand, inflation above target in Kenya and South Africa, and possible rate hikes are reminders to check currency and interest-rate risk before investing. Global markets were also volatile this week.</p></div>
+<div class="block"><h3>Debt markets</h3><p>Nigeria is preparing a Eurobond at lower yields than last year, and Kenya has reopened IMF talks. Sovereign borrowing costs set the floor for what local companies and banks pay.</p></div>
+<div class="block"><h3>Listings and capital markets</h3><p>Dangote Refinery's shares are trading just above their offer price, and the Nairobi exchange is exploring stablecoin settlement. Both are tests of how deep local capital markets are becoming.</p></div>
+<div class="block"><h3>Energy and mobility</h3><p>Kenya's first commercial oil, Valternative's R737 million raise and the AfDB's green mobility facility show money flowing into both oil and electric transport.</p></div>
+<div class="block"><h3>Risks to weigh</h3><p>Cyberattacks on Ghana's banks, a court ruling that cuts Safaricom's fees, above-target inflation in Kenya, Botswana and South Africa, and the global sell-off in tech and crypto are reminders to check regulatory, currency and interest-rate risk before investing.</p></div>
 </div>
 <p class="notice disclaimer">This page is information, not investment advice. Do your own research and consult a licensed adviser before investing.</p>
 </div></section></main>""" + FOOT
