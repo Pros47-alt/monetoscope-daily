@@ -150,30 +150,32 @@ LIVE = f"""
 <section class="section" id="news"><div class="wrap"><div class="section-head"><p class="section-num">Headlines</p><h2>Market news as it breaks</h2></div>{newsfeed}</div></section>
 <section class="wrap" style="padding:0">"""
 
-rows = [("S&amp;P 500", "7,046.57", "−2.91%"), ("Dow 30", "49,148.59", "−3.13%"),
-        ("Nasdaq Composite", "23,334.34", "−3.03%"), ("Russell 2000", "2,653.03", "−2.99%"),
-        ("VIX (volatility)", "26.23", "+5.50 pts"), ("2-year Treasury yield (New York close)", "4.752%", "−3.8 bp"),
-        ("10-year Treasury yield (New York close)", "4.911%", "−4.0 bp"), ("30-year Treasury yield", "5.29%", "−4 bp"),
-        ("US dollar index (2:35 p.m. ET level; change at 5 p.m. ET)", "105.66", "+0.99%"),
-        ("Bitcoin (about 4:15 p.m. ET)", "$47,337", "−6.1% (24h)"),
-        ("Ether (about 4:15 p.m. ET)", "$1,462.52", "−3.1% (24h)")]
+rows = [("S&amp;P 500", "7,066.17", "+0.28%"), ("Dow 30", "48,993.88", "−0.31%"),
+        ("Nasdaq Composite", "23,587.96", "+1.09%"), ("Russell 2000", "2,646.16", "−0.26%"),
+        ("VIX (volatility)", "23.25", "−2.98 pts"), ("2-year Treasury yield (Treasury par curve)", "4.74%", "−4 bp"),
+        ("10-year Treasury yield (Treasury par curve)", "4.88%", "−5 bp"), ("30-year Treasury yield (Treasury par curve)", "5.26%", "−4 bp"),
+        ("US dollar index (late morning, New York)", "105.4", "−0.2%"),
+        ("Bitcoin (22:35 UTC, Binance)", "$46,763", "−1.3% (since 00:00 UTC)"),
+        ("Ether (22:35 UTC, Binance)", "$1,444.65", "−1.1% (since 00:00 UTC)")]
 # Futures: (contract, level, change). Use settlement prices where available; say otherwise in futures_note.
-futures_rows = [("E-mini S&amp;P 500 (CME, 5 p.m. ET)", "Level not given", "−3.09%"),
-                ("E-mini Nasdaq 100 (CME, 5 p.m. ET)", "Level not given", "−3.25%"),
-                ("E-mini Dow (CBOT, 4:45 p.m. ET)", "Level not given", "−3.30%"),
-                ("E-mini Russell 2000 (CME, 5 p.m. ET)", "Level not given", "−3.27%"),
-                ("WTI crude oil (NYMEX, Jan 2027, settlement)", "$81.91", "−0.12%"),
-                ("Brent crude oil (ICE, Feb 2027, settlement)", "$90.18", "+0.54%"),
-                ("Natural gas (NYMEX, Jan 2027, 10:44 a.m. ET)", "$3.95", "+8% (about)"),
-                ("Gold (COMEX, at the 4 p.m. ET stock close)", "$3,713.10", "−2.33%"),
-                ("Silver (11:52 a.m. ET)", "Level not given", "−5.3%")]
-futures_note = ("All figures are from Thursday, December 10. "
-                "WTI and Brent are settlements (Rigzone; The Circuitry, citing Xinhua). "
-                "The four stock index futures are late-session percentage moves reported by SquawkNews at 22:00 GMT (5 p.m. ET), and for the E-mini Dow at 21:45 GMT; we could not source their levels or settlements. "
-                "Natural gas is an intraday price from The Company Chronicle at 10:44 a.m. ET (Reuters had it up about 6% at $3.872 earlier); we could not source its settlement. "
-                "Gold is the price in Vista Partners' closing summary, which did not name the contract month; SquawkNews had gold down 2.55% at 5 p.m. ET and Reuters said it fell about 4%, so treat the size of the drop as approximate. "
-                "Silver is an FXEmpire reading at 16:52 GMT quoted by The Library, without a level. "
-                "We could not source copper, 10-year Treasury note futures, gasoline, heating oil or any agricultural settlements today. "
+futures_rows = [("E-mini S&amp;P 500 (CME, front month, 8:45 a.m. ET)", "7,046.50", "−0.09%"),
+                ("E-mini Nasdaq 100 (CME, front month, about 8:45 a.m. ET)", "26,044.75", "+0.11%"),
+                ("E-mini Dow (CBOT, front month, about 8:45 a.m. ET)", "49,104", "−0.16%"),
+                ("WTI crude oil (NYMEX, Jan 2027, settlement)", "$77.20", "−5.75%"),
+                ("Brent crude oil (ICE, Feb 2027, settlement)", "$84.77", "−6.00%"),
+                ("RBOB gasoline (NYMEX, Jan 2027, settlement)", "$2.3563/gal", "−4.93%"),
+                ("Natural gas (NYMEX, Jan 2027, settlement)", "$3.971", "−0.1%"),
+                ("Gold (COMEX, Dec 2026, settlement)", "$3,720.60", "−0.04%"),
+                ("Silver (COMEX, Dec 2026, settlement)", "$43.292", "−1.39%"),
+                ("Copper (COMEX, close)", "$5.4560/lb", "−0.35%"),
+                ("Corn (CBOT, Mar 2027, close)", "$4.44", "−2.5¢"),
+                ("Chicago wheat (CBOT, Mar 2027, close)", "$5.6025", "−6.5¢"),
+                ("Soybeans (CBOT, Jan 2027, close)", "$12.6425", "−7.75¢")]
+futures_note = ("All figures are from Friday, December 11. "
+                "Energy, metals and grain prices are settlements or closes compiled in The Library's futures report: WTI and Brent from FinancialJuice at 19:30 and 19:52 GMT, gold from Dow Jones, copper from PR Newswire/Benzinga (a close, not labelled a settlement), and grains from Pro Farmer and Brownfield; the silver settlement had no named source or time. "
+                "The three stock index futures are pre-market quotes at about 8:45 a.m. ET (Yahoo Finance data via MLQ), compared with Thursday's settlements of 7,053, 26,015 and 49,184; Reuters had S&amp;P 500 E-minis flat and Dow E-minis down 0.09% at 8:14 a.m. ET. We could not source Friday settlements for them. "
+                "Gold's settlement differs from the spot price, which Kitco had up 1.2% at $3,726.70 in the morning, and The Company Chronicle had gold futures near $3,750 in the afternoon. "
+                "We could not source E-mini Russell 2000 or 10-year Treasury note futures, or coffee and cocoa settlements. "
                 "See the Futures tab on the live board above for current quotes.")
 def cls(c): return "up" if c.startswith("+") else ("down" if c.startswith("−") else "")
 board = "".join(f'<tr><td>{n}</td><td>{v}</td><td class="{cls(c)}">{c}</td></tr>' for n, v, c in rows)
@@ -184,14 +186,14 @@ markets = head("Markets today", "A daily briefing on stocks, ETFs, crypto, futur
 <p class="section-num">Daily briefing</p>
 <h1>Markets today</h1>
 <p class="dek">One page, every trading day: what moved in stocks, ETFs, crypto, futures, options and rates, and why it matters for your money.</p>
-<div class="dateline"><span class="meta">Thursday, December 10, 2026</span><span class="badge badge--closed">Today's edition: Thursday close, CPI day selloff</span></div>
+<div class="dateline"><span class="meta">Friday, December 11, 2026</span><span class="badge badge--closed">Today's edition: Friday close, chips rebound as oil sinks 6%</span></div>
 
 {LIVE}
 </section>
 
 <section class="section"><div class="wrap">
-<div class="section-head"><p class="section-num">The numbers</p><h2>Where things stood at Thursday's close</h2></div>
-<p class="notice">Figures are Thursday, December 10 closes unless a time is given. Stock index closes are from AP; Reuters' preliminary figures differed by a few points. The VIX is from Vista Partners' closing summary. The 2-year and 10-year yields are New York closing readings reported by Longbridge, and the 30-year is from Trading Economics; AP said the 10-year eased to 4.92% and SquawkNews had it at 4.925% at 3:13 p.m. ET. The dollar index level is a SquawkNews reading at 2:35 p.m. ET and its change a SquawkNews reading at 5 p.m. ET; Reuters described a gain of about 1% to a 21-month high. Bitcoin and ether are CoinGecko prices reported by The Motley Fool at about 4:15 p.m. ET; Vista had bitcoin at $47,357 (−5.28%). Crypto trades around the clock, so check the live board for the latest.</p>
+<div class="section-head"><p class="section-num">The numbers</p><h2>Where things stood at Friday's close</h2></div>
+<p class="notice">Figures are Friday, December 11 closes unless a time is given. Stock index closes are from AP. The VIX is from The Company Chronicle. Treasury yields are the Treasury Department's par-curve readings reported by The Company Chronicle, compared with Thursday's par-curve readings; AP had the 10-year at 4.89%, and Trading Economics had the 2-year at 4.76%, the 10-year at 4.90% and the 30-year at 5.28%, so treat small differences as source noise. The dollar index is a Reuters reading late Friday morning in New York, quoted by The Library; XTB had it at 105.196 (−0.15%) in the evening. Bitcoin and ether are Binance spot prices at 22:35 UTC (Finnhub data via The Library), with the change since the 00:00 UTC open. Crypto trades around the clock, so check the live board for the latest.</p>
 <table class="board" style="margin-top:20px"><thead><tr><th>Market</th><th>Level</th><th>Change</th></tr></thead><tbody>{board}</tbody></table>
 <h3 style="margin-top:40px">Futures</h3>
 <p class="notice">{futures_note}</p>
@@ -202,82 +204,80 @@ markets = head("Markets today", "A daily briefing on stocks, ETFs, crypto, futur
 <div class="section-head" id="briefing"><p class="section-num">The briefing</p><h2>What moved, and why</h2></div>
 <div class="grid">
 <div class="block"><h3>Stocks</h3><ul>
-<li>Stocks had their worst day in weeks as in-line but still-high inflation, the Fed's signal of more hikes and fresh doubts about paying for the AI build-out hit at once. The S&amp;P 500 fell 2.91% to 7,046.57, the Dow 3.13% (1,586.58 points) to 49,148.59, the Nasdaq Composite 3.03% to 23,334.34 and the Russell 2000 2.99% (AP). The S&amp;P 500 is now 9.9% below its record, and nearly 95% of its stocks fell (AP).</li>
-<li>AI financing worries drove the selloff: Nvidia-backed Nscale paused work on its West Virginia data center while it seeks financing, and Nvidia warned that data-center partners are struggling to secure financing, land and power (Reuters). Nvidia fell 5.5%, and Apple, Alphabet and Nvidia each lost more than $100 billion in market value (AP, Vista Partners). Caterpillar, a supplier to data-center builders, and the neocloud firms CoreWeave and Nebius also slid.</li>
-<li>Broadcom was the rare tech gainer, up about 2%, after AI chip revenue jumped 245% from a year earlier to $22.3 billion and it forecast $26 billion for this quarter; it also raised its fiscal 2027 AI chip revenue forecast to $125 billion from $115 billion (AP, Reuters). Ciena fell 11.6% on a profit miss, United Rentals 10.2%, Principal Financial 8.7% and SanDisk 8.6%, while Skydance rose 7.4% and Copart 4.5% (Reuters). Birkenstock lost 23% after forecasting slower growth (StockTitan). Costco reported after the close; its results were not available when this edition was prepared.</li>
-<li>Sectors: all 11 S&amp;P 500 sectors fell, with technology and materials down about 3% each; only 29 S&amp;P 500 stocks rose against 474 that fell (Reuters). We could not source which sector fell least.</li>
+<li>Wall Street steadied after Thursday's rout as an oil slump and a rebound in chip stocks offset worries about higher rates. The S&amp;P 500 rose 0.28% to 7,066.17 and the Nasdaq Composite 1.09% to 23,587.96, while the Dow slipped 0.31% (154.71 points) to 48,993.88 and the Russell 2000 0.26% to 2,646.16 (AP). All four fell for the week: the S&amp;P 500 by 3.2%, the Dow 3.5%, the Nasdaq 2.5% and the Russell 2000 4.6% (AP). The S&amp;P 500 ended about 29 points above the level that would mark a 10% correction from its record (The Company Chronicle).</li>
+<li>Chipmakers led the rebound: the PHLX semiconductor index jumped 4.24% (The Company Chronicle), Broadcom rose 8.7%, the biggest single lift to the S&amp;P 500, and Nvidia gained 1.4% after Thursday's 5.5% drop (AP); Micron added 6.6% (The Company Chronicle). The neocloud firms that slid on Thursday's AI financing worries kept falling, with IREN down 8.7% and CoreWeave 3.9% (Reuters via MarketScreener).</li>
+<li>Airlines soared as fuel costs dropped: United rose 10.8%, its best day in more than two years, and American 9.3% (AP), while Delta and Southwest gained about 8% (Reuters). Exxon fell 5.3% and Chevron 5.5% (The Company Chronicle). Stitch Fix jumped 55.4% on stronger revenue and RH sank 22.6% after weaker revenue, which its CEO blamed partly on higher mortgage rates (AP). GameStop fell about 15% on a plan to more than double its share count, and Principal Financial lost 5.8% after an outage in its retirement-services business (Reuters).</li>
+<li>Costco, which reported after Thursday's close, said first-quarter revenue rose 12.6% to $75.77 billion and comparable sales 11.0% (7.7% excluding gasoline and currency); earnings of $5.66 a share included $0.73 of one-time benefits (StockAnalysis). We could not source its Friday share move.</li>
+<li>Sectors: communication services (+1.3%) and technology (+1.2%) led, while energy (−4.8% for the XLE sector fund) and utilities (−2.5%) lagged, with consumer staples and financials each down about 0.7% (The Company Chronicle).</li>
 </ul></div>
 <div class="block"><h3>Crypto</h3><ul>
-<li>Bitcoin gave back Wednesday's jump: it was about $47,340 late Thursday, down 6.1% over 24 hours, and ether fell 3.1% to about $1,463. Solana lost 5.7% to about $58.80 and XRP 3.1% to about $0.79 (The Motley Fool, CoinGecko data at 4:17 p.m. ET).</li>
-<li>Sticky inflation and the Fed's hawkish outlook weighed, along with lingering worry about quantum computing risks to blockchain encryption; developers are working on quantum-resistant upgrades and no immediate threat has been shown (The Motley Fool). Bitcoin nearly hit $41,000 last weekend and was around $97,000 early this year (AP).</li>
+<li>Bitcoin held in the $46,000s on Friday: it was $46,763 at 22:35 UTC, down 1.3% on the day after a 6.96% drop on Thursday, and ether was $1,444.65, down 1.1% (Binance data via The Library). Earlier in the day solana was $57.17 (−5.0% over 24 hours) and XRP $0.7759 (−3.7%) (The Company Chronicle, Coinbase data at 8:07 a.m. ET). About $404 million of bitcoin futures positions were liquidated over 24 hours (The Library).</li>
+<li>Goldman Sachs withdrew its proposed Bitcoin Premium Income ETF before launch, saying it has "no plans to proceed at this time"; no shares were ever sold (The Library). Ledger confirmed a flaw in older versions of its Bitcoin app affecting Taproot addresses, closed in version 2.6.0, and a Washington state administrative judge ruled that Coinbase's staking service is not a securities offering, setting aside a proposed $4 million fine; that ruling is not yet final (The Company Chronicle).</li>
 </ul></div>
 <div class="block"><h3>Futures and commodities</h3><ul>
-<li>Stock index futures fell with the cash market: at 5 p.m. ET, E-mini S&amp;P 500 futures were down 3.09%, E-mini Nasdaq 100 3.25% and E-mini Russell 2000 3.27%, and the E-mini Dow was down 3.30% at 4:45 p.m. ET (SquawkNews). S&amp;P 500 futures had been flat shortly after the inflation report.</li>
-<li>Oil was mixed in thin trading. January WTI settled 10 cents lower at $81.91, as a robust supply outlook and a stronger dollar offset worries about Middle East attacks, while February Brent rose 48 cents to $90.18 (Rigzone). Barclays raised its 2027 Brent forecast to $88 a barrel (SquawkNews).</li>
-<li>Natural gas jumped about 8% to $3.95 in the morning, toward a 10-month high, on near-record LNG export flows, colder forecasts and short covering, even though storage remains 4.6% above the five-year average after a 23 Bcf weekly draw (The Company Chronicle, Reuters via BOE Report).</li>
-<li>Precious metals fell as the dollar surged: gold was at $3,713.10 (−2.33%) at the stock close (Vista Partners), retreating from Wednesday's three-week high, and silver was down about 5.3% by late morning in New York (FXEmpire via The Library). We could not source grain or soft-commodity settlements today.</li>
+<li>Stock index futures were little changed before the open: at about 8:45 a.m. ET, E-mini S&amp;P 500 futures were down 0.09% at 7,046.50, E-mini Nasdaq 100 futures up 0.11% and E-mini Dow futures down 0.16% (MLQ). The cash market then rallied through the morning.</li>
+<li>Oil tumbled. January WTI settled $4.71 lower at $77.20 (−5.75%) and February Brent $5.41 lower at $84.77 (−6.0%), the lowest since August (The Library). Traders took out some of the Iran-war risk premium after the US House voted 213 to 208 for a resolution to stop the war unless Congress authorizes it, and Israel's Knesset voted 58 to 50 to replace Prime Minister Netanyahu with Gadi Eisenkot (The Library, Reuters via MarketScreener). The International Energy Agency's December report also points to a supply surplus into 2027 (AP, The Library). One analyst said "markets are pricing the possibility of peace, not peace itself." January gasoline fell 4.9%.</li>
+<li>Natural gas was flat after Thursday's jump, settling at $3.971, down 0.1%. Gold was steady: the December contract settled $1.60 lower at $3,720.60, while spot gold rose about 1.2% in the morning as the dollar eased (Kitco via The Library). Gold is still down 14% this year, on track for its worst year since 2013 (The Company Chronicle). Silver settled 1.4% lower at $43.29 and copper eased 0.35% to $5.456 a pound (The Library).</li>
+<li>Grains slipped: March corn fell 2½ cents to $4.44 a bushel, March Chicago wheat 6½ cents to $5.60¼ and January soybeans 7¾ cents to $12.64¼ (Pro Farmer and Brownfield via The Library). We could not verify coffee or cocoa settlements today.</li>
 </ul></div>
 <div class="block"><h3>Rates, options and volatility</h3><ul>
-<li>November consumer prices fell 0.1% from October as gasoline dropped 8.6%, but were 3.7% higher than a year earlier, in line with forecasts; core prices rose 0.2% on the month and 2.9% on the year (Vista Partners, StockTitan). Shelter rose 0.4% on the month.</li>
-<li>Traders put about an 80% chance on another Fed hike in January, up from about 76% before the report (CME FedWatch via Reuters), and Morgan Stanley and Barclays now expect at least two hikes next year. Weekly jobless claims rose to 193,000, against 191,000 expected (Reuters).</li>
-<li>The VIX, Wall Street's gauge of expected volatility priced from S&amp;P 500 options, jumped 5.50 points (26.5%) to 26.23 (Vista Partners).</li>
+<li>The VIX, Wall Street's gauge of expected volatility priced from S&amp;P 500 options, fell to 23.25 from 26.23 (The Company Chronicle).</li>
+<li>Fed speakers kept a hawkish tone two days after the Fed raised its rate a quarter point to 4.00% to 4.25%: Chicago Fed President Austan Goolsbee said "at best inflation progress has stalled out" (CNBC via StockTitan), and Governor Lisa Cook said AI was the risk market contacts cited most often in the Fed's latest Financial Stability Report (StockTitan). Fed officials' median projection has the rate at 4.6% at the end of 2027 (The Library).</li>
+<li>Washington: the Senate voted 85 to 14 on Friday to advance a House-passed stopgap that funds much of the government through March 19, with a final vote expected before the midnight deadline (Heritage Review, Government Executive). We could not confirm final passage when this edition was prepared.</li>
 </ul></div>
 <div class="block"><h3>Global markets</h3><ul>
-<li>Europe fell as the US selloff deepened: the STOXX 600 lost 1.24% to 647.87, Germany's DAX 1.45% to 25,598.44, France's CAC 40 1.37% to 8,260.81 and the FTSE 100 0.92% to 10,877.32. Software and AI-linked names led losses, with SAP down 3.4% and Aker 7.5% after Nscale's pause; NCC Group sank 25%, while defence stocks such as Rheinmetall (+3.1%) rose (MLQ).</li>
-<li>Asia closed before the US selloff and was mostly higher on a chip rebound: Japan's Nikkei 225 rose 0.77% to 59,814.04 and South Korea's Kospi 1.71% to 5,351.01 (TokenPost), and the Shanghai Composite rose 0.49% to about 3,653, while Hong Kong's Hang Seng slipped 0.08% to 22,424.43 (The Library). India fell: the Nifty 50 lost 0.94% to 25,719.45 and the Sensex 0.80% to 83,839.77, with every sector index lower (The Library). We could not source an ASX 200 close.</li>
-<li>Central banks: the Swiss National Bank held its rate at 0% but said it is ready to raise it to curb inflation (SquawkNews), and the Hong Kong Monetary Authority raised its base rate to 4.50% after the Fed. Money markets price more than a 90% chance of a Bank of England hike next week, though a Reuters poll shows a slim majority of economists expect a hold (Trading Economics). The ECB is expected to raise rates next week and the Bank of Japan to lift its rate to 1.5% (Trading Economics, Rio Times citing Jiji).</li>
-<li>Africa: Ghana's inflation eased to 5.4% in November, below the Bank of Ghana's 6% to 10% target band, after the central bank cut its rate to 11% in November (CNBC Africa).</li>
+<li>Europe fell as energy shares tracked oil lower: the STOXX 600 lost 0.74% to 643.01 (−2.07% for the week), Germany's DAX 1.31% to 25,268.49, France's CAC 40 0.55% to 8,215.42 and the FTSE 100 0.89% to 10,780.24. Equinor fell 5.8%, BP 5.5% and Shell 5.0%, while airlines rallied, with Wizz Air up 7.9%, Air France-KLM 7.0% and Lufthansa 4.3% (MLQ). Britain's economy showed no growth in October.</li>
+<li>Asia traded before the US rebound and took the full hit of Thursday's chip selloff: Japan's Nikkei 225 fell 3.8% to 57,564.61 and South Korea's Kospi 5.4% to 5,064.32, triggering a "sidecar" trading curb (The Library). Hong Kong's Hang Seng slipped 0.88% to 22,227.41 and the Shanghai Composite 0.65% to 3,629.10, led by chip stocks. India bucked the trend as cheaper crude helped autos and banks: the Sensex rose 0.91% to 84,605.19 and the Nifty 50 0.79% to 25,921.80 (The Library). We could not source an ASX 200 close.</li>
+<li>Central banks: the ECB decides on December 17 and is expected to make its third hike of the year, markets price almost a 90% chance of a Bank of England hike this week, and the Bank of Japan is expected to lift its rate to 1.5% (Trading Economics); the BoJ meets on Friday, December 18 (TheStreet). HSBC raised its Hong Kong prime rate by 12.5 basis points (The Library).</li>
+<li>Africa: South Africa publishes November consumer inflation on Tuesday and producer inflation on Thursday; October's annual CPI rose faster than expected, further above the Reserve Bank's 3% target (CNBC Africa). Kenya's central bank held at 8.75% on December 9.</li>
 </ul></div>
 <div class="block"><h3>Forex and currencies</h3><ul>
-<li>The dollar had its biggest one-day gain since mid-2025, about 1%, to a 21-month high (Reuters); the dollar index was at 105.66 in the afternoon (SquawkNews). At 17:45 GMT the euro was down 0.92% at $1.0791, the pound 0.90% at $1.2932, and the dollar up 0.30% at 161.57 yen; the Australian and New Zealand dollars fell more than 1.2% each and the Swiss franc weakened after the SNB held (The Library, citing exchangerates.org.uk).</li>
-<li>South Africa's rand weakened 1.3% to 17.58 per dollar by 17:45 GMT (The Library). Nigeria's naira weakened by ₦3 on Wednesday to close at ₦1,393 per dollar on the official NFEM window, as the dollar firmed after the Fed and interbank turnover fell 64% (Nairametrics). See the African currencies tab on the live board for the Kenyan shilling, cedi, Egyptian pound and CFA franc.</li>
+<li>The dollar gave back part of Thursday's surge as oil fell and stocks steadied: the dollar index was 105.4 (−0.2%) late Friday morning in New York, below Thursday's 21-month high of 105.76 (Reuters via The Library). In the evening the euro was at $1.0778 (+0.15%), the pound at $1.2905 and the dollar at 161.40 yen; traders watch for Japanese intervention around 161, though none has been confirmed (XTB via The Library). India's rupee gained 42 paise to 92.35 per dollar (The Library).</li>
+<li>South Africa's rand was flat at 17.61 per dollar in early trade (CNBC Africa) after falling 1.58% on Thursday (The Library). Nigeria's naira opened Friday at ₦1,395.29 per dollar on the official NFEM window, slightly weaker than Thursday's ₦1,393.67 close, with parallel-market dealers selling at ₦1,500 to ₦1,515 (The Telegraph Nigeria). See the African currencies tab on the live board for the Kenyan shilling, cedi, Egyptian pound and CFA franc.</li>
 </ul></div>
 <div class="block"><h3>Bonds</h3><ul>
-<li>Treasuries rallied as investors sought safety. The 10-year yield spiked as high as 4.99% after the inflation report, then fell to 4.911% at the New York close, down 4 basis points; the 2-year fell 3.8 bp to 4.752% (Longbridge) and the 30-year 4 bp to 5.29% (Trading Economics). The gap between 2-year and 10-year yields was the narrowest since December 2024 (Reuters).</li>
-<li>Thursday's $22 billion 30-year bond auction drew strong demand at 5.30%, with a bid-to-cover ratio of 2.57 against a recent average of about 2.45 and dealers left with just 8.1% (The Company Chronicle).</li>
-<li>Elsewhere, Germany's 10-year Bund yield fell to 3.14% and the UK 10-year gilt yield to 5.11%, both their lowest since August, and Japan's 10-year was about 2.64% (Trading Economics).</li>
+<li>Treasuries extended their rally: the 10-year yield fell to 4.88% from 4.93%, the 2-year to 4.74% from 4.78% and the 30-year to 5.26% from 5.30% on the Treasury's par curve (The Company Chronicle). AP had the 10-year at 4.89%, down from 5.08% a week earlier, a two-week low (AP, Trading Economics).</li>
+<li>Elsewhere, Germany's 10-year Bund yield fell to 3.12%, a four-month low, as cheaper oil trimmed bets on further ECB hikes (Trading Economics); the UK 10-year gilt yield fell about 7 basis points to 5.03% (MLQ); and Japan's 10-year yield fell about 10 basis points to 2.54%, its lowest since May (Trading Economics).</li>
 </ul></div>
 <div class="block"><h3>ETFs</h3><ul>
-<li>Spot bitcoin funds fell with bitcoin: the iShares Bitcoin Trust (IBIT) dropped 5.7%, Fidelity's FBTC 5.6% and the iShares Ethereum Trust 2.7% (The Motley Fool). The latest daily flow total we could verify is Tuesday's $418.1 million net inflow into US spot bitcoin ETFs, the strongest of the month, with $298.2 million into FBTC and $135.9 million into IBIT (TFTC).</li>
-<li>The SPDR S&amp;P 500 ETF (SPY) was down 2.94% just before the close (StockTitan), and the Invesco KBW Bank ETF (KBWB) fell toward bear-market territory (Vista Partners).</li>
+<li>The Energy Select Sector SPDR (XLE) fell 4.79%, while the Invesco QQQ Trust rose 1.26% and the SPDR S&amp;P 500 ETF (SPY) 0.27% (StockTitan). The US Global Jets ETF (JETS) jumped 7.2% (The Company Chronicle).</li>
+<li>US spot bitcoin ETFs had net outflows of $41.05 million on Thursday, ending a three-day inflow run of $809.12 million; IBIT took in about $40.8 million while FBTC lost $41.23 million and GBTC $31.34 million. Spot ether ETFs drew $19.04 million (SoSoValue via The Library).</li>
 </ul></div>
 <div class="block"><h3>Coming up</h3><ul>
-<li>Friday, Dec. 11: UK October GDP (expected +0.1% on the month), industrial production and trade (Action Forex); Brazil's November inflation; speeches by Fed Governors Waller and Cook and Chicago Fed President Goolsbee (Reuters). Fidelity Bank Ghana's IPO closes at 4 p.m. Investors will also digest Costco's results, released after Thursday's close.</li>
-<li>Next week: about 303 million Anthropic shares become eligible for sale on December 15 (Vista Partners); the ECB and Bank of England decide on December 17 and the Bank of Japan on December 18 (The Library). The next Fed meeting is in January.</li>
+<li>Next week in the US: retail sales and flash S&amp;P Global PMIs on December 16, building permits and jobless claims on December 17 (The Company Chronicle), plus producer prices, industrial production and housing starts; Oracle, Micron and Nike report earnings (Trading Economics).</li>
+<li>Central banks: the ECB on December 17, the Bank of England this week and the Bank of Japan on December 18, along with Sweden, Norway, Indonesia, Mexico and the Philippines. Other data: China's activity figures, Japan's Tankan survey, UK and India inflation, and South Africa's CPI (Tuesday) and PPI (Thursday) (Trading Economics, CNBC Africa). Fidelity Bank Ghana is due to list on December 21 (Citi Newsroom).</li>
 </ul></div>
 </div>
 <div class="sources disclaimer"><p class="section-num">Sources</p><ul>
-<li><a href="https://spectrumlocalnews.com/us/snplus/business/2026/12/10/the-s-p-500-sinks-2-9--as-inflation-stays-high">AP via Spectrum News, The S&amp;P 500 sinks 2.9%, and the Dow drops 1,500 as inflation stays high, Dec. 10, 2026</a></li>
-<li><a href="https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214633896.html">AP via Yahoo Finance, How major US stock indexes fared Thursday 12/10/2026</a></li>
-<li><a href="https://vistapglobal.com/stock-market-today-december-10-2026-dow-falls-1587-points-as-sticky-cpi-a-hawkish-fed-and-ai-funding-worries-rattle-wall-street-aapl-ant-avgo-bmy-cat-cost-eprx-googl-modd-nvda-psky/">Vista Partners, Stock market today, Dec. 10, 2026</a></li>
-<li><a href="https://www.marketscreener.com/news/wall-st-tumbles-as-ai-fears-jolt-tech-more-rate-hikes-seen-ce7850d8da88ff23">MarketScreener (Reuters), Wall St tumbles as AI fears jolt tech, more rate hikes seen, Dec. 10, 2026</a></li>
-<li><a href="https://www.marketscreener.com/news/s-p-500-dow-fall-as-rate-hike-bets-build-broadcom-led-chip-gains-cap-losses-ce7850d8d88afe22">MarketScreener (Reuters), S&amp;P 500, Dow fall as rate-hike bets build, Dec. 10, 2026</a></li>
-<li><a href="https://wtbx.com/2026/12/10/trading-day-stocks-sink-dollar-in-the-pink/">Reuters via WTBX, Trading Day: Stocks sink, dollar in the pink, Dec. 10, 2026</a></li>
-<li><a href="https://www.stocktitan.net/articles/stock-market-today-live-december-10-2026">StockTitan, Stock market today live, Dec. 10, 2026</a></li>
-<li><a href="https://squawknews.com/brief/livecast/2026-12-10">SquawkNews, Market LiveCast Brief, Dec. 10, 2026</a></li>
-<li><a href="https://www.rigzone.com/news/wire/oil_drifts_in_thin_trading-10-dec-2026-185288-article/">Rigzone, Oil drifts in thin trading, Dec. 10, 2026</a></li>
-<li><a href="https://thecircuitry.to/article/wti-settles-at-8191-as-brent-climbs-to-9018-mxi2yn1o">The Circuitry, WTI settles at $81.91 as Brent climbs to $90.18, Dec. 10, 2026</a></li>
-<li><a href="https://thecompanychronicle.com/story/natural-gas-jumps-storage-above-five-year-range-december-10-2026">The Company Chronicle, Natural gas jumps 8% to nearly $4, Dec. 10, 2026</a></li>
-<li><a href="https://boereport.com/2026/12/10/us-natgas-prices-hit-10-month-high-as-lng-flows-demand-rise/">Reuters via BOE Report, US natgas prices hit 10-month high, Dec. 10, 2026</a></li>
-<li><a href="https://thelibraryestate.com/precious-metals-daily-briefing-gold-falls-below-3800-as-hawkish-fed-dots-sink-in-dec-10-2026/">The Library, Precious metals daily briefing, Dec. 10, 2026</a></li>
-<li><a href="https://thelibraryestate.com/forex-new-york-afternoon-update-dollar-extends-rally-as-technology-selloff-renews-demand-dec-10-2026/">The Library, Forex New York afternoon update, Dec. 10, 2026</a></li>
-<li><a href="https://longbridge.com/en/news/308399915">Longbridge, 10-year Treasury yield falls 4 basis points on US CPI, Dec. 10, 2026</a></li>
-<li><a href="https://tradingeconomics.com/united-states/30-year-bond-yield">Trading Economics, US 30-year, 10-year and 2-year yields, Dec. 10, 2026</a></li>
-<li><a href="https://thecompanychronicle.com/story/treasury-30-year-auction-5-30-percent-demand-december-10-2026">The Company Chronicle, Treasury's 30-year bond sale draws strong demand at 5.30%, Dec. 10, 2026</a></li>
-<li><a href="https://tradingeconomics.com/germany/government-bond-yield">Trading Economics, Germany 10-year Bund yield, Dec. 10, 2026</a></li>
-<li><a href="https://tradingeconomics.com/united-kingdom/government-bond-yield">Trading Economics, UK 10-year gilt yield, Dec. 10, 2026</a></li>
-<li><a href="https://tradingeconomics.com/japan/government-bond-yield">Trading Economics, Japan 10-year yield, Dec. 10, 2026</a></li>
-<li><a href="https://mlq.ai/news/european-stocks-fall-12-at-the-close-as-sap-drops-and-ncc-sinks-25/">MLQ, European stocks fall 1.2% at the close, Dec. 10, 2026</a></li>
-<li><a href="https://www.tokenpost.com/news/investing/72100">TokenPost, Japan, South Korea stock indexes close higher on Dec. 10</a></li>
-<li><a href="https://thelibraryestate.com/hong-kong-markets-closing-report-hang-seng-edges-lower-as-aia-drags-dec-10-2026/">The Library, Hong Kong markets closing report, Dec. 10, 2026</a></li>
-<li><a href="https://thelibraryestate.com/china-shanghai-markets-closing-report-broad-advance-narrows-as-consumer-shares-lead-dec-10-2026/">The Library, China (Shanghai) markets closing report, Dec. 10, 2026</a></li>
-<li><a href="https://thelibraryestate.com/india-markets-closing-report-sensex-and-nifty-snap-four-day-gain-as-it-and-reliance-drag-after-hawkish-fed-hike-dec-10-2026/">The Library, India markets closing report, Dec. 10, 2026</a></li>
-<li><a href="https://www.riotimesonline.com/asia-intelligence-brief-thursday-december-10-2026/">Rio Times, Asia Intelligence Brief, Dec. 10, 2026</a></li>
-<li><a href="https://www.cnbcafrica.com/2026/ghana-inflation-slows-slightly-in-november-staying-below-central-bank-target">CNBC Africa, Ghana inflation slows slightly in November, Dec. 2, 2026</a></li>
-<li><a href="https://nairametrics.com/2026/12/10/naira-weakens-to-n1393-as-dollar-firms-after-fed-rate-decision/">Nairametrics, Naira weakens to ₦1,393/$ as dollar firms after Fed rate decision, Dec. 10, 2026</a></li>
-<li><a href="https://www.fool.com/coverage/stock-market-today/2026/12/10/crypto-market-today-dec-10-bitcoin-falls-back-below-usd50-000-as-sticky-inflation-and-quantum-computing-fears-rattle-crypto/">The Motley Fool, Crypto Market Today, Dec. 10, 2026</a></li>
-<li><a href="https://www.tftc.io/bitcoin-etf-flows/december-2026">TFTC, Bitcoin ETF flows, December 2026</a></li>
-<li><a href="https://www.actionforex.com/economic-calendar/663156-summary-12-7-12-11-2/">Action Forex, Economic calendar, Dec. 7 to 11, 2026</a></li>
+<li><a href="https://www.rockfmtriangle.com/2026/12/11/wall-street-halts-a-global-sell-off-after-oil-prices-drop-and-ai-stocks-stabilize-at-least-for-now/">AP via Rock FM, Wall Street halts a global sell-off after oil prices drop and AI stocks stabilize, Dec. 11, 2026</a></li>
+<li><a href="https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212529439.html">AP via Yahoo Finance, How major US stock indexes fared Friday 12/11/2026</a></li>
+<li><a href="https://www.marketscreener.com/news/wall-st-bounces-back-as-oil-price-slump-powers-ai-recovery-ce7850d9d98cf726">MarketScreener (Reuters), Wall St bounces back as oil price slump powers AI recovery, Dec. 11, 2026</a></li>
+<li><a href="https://thecompanychronicle.com/story/stocks-close-chips-rebound-oil-slides-dow-falls-december-11-2026">The Company Chronicle, Stocks close mixed: chips jump 4.2% and the Nasdaq gains 1.1%, Dec. 11, 2026</a></li>
+<li><a href="https://www.stocktitan.net/articles/stock-market-today-live-december-11-2026">StockTitan, Stock market today live, Dec. 11, 2026</a></li>
+<li><a href="https://pro.thestreet.com/stock-market-today/2026-12-11">TheStreet Pro, Stock market today, Dec. 11, 2026</a></li>
+<li><a href="https://stockanalysis.com/news/costco-q1-fy2027-earnings/">StockAnalysis, Costco's Q1 comparable sales grow 11%, Dec. 10, 2026</a></li>
+<li><a href="https://mlq.ai/news/us-stock-futures-hold-flat-after-the-dows-1587-point-drop/">MLQ, US stock futures hold flat after the Dow's 1,587-point drop, Dec. 11, 2026</a></li>
+<li><a href="https://thelibraryestate.com/united-states-markets-pre-market-briefing-futures-steady-after-thursdays-3-rout-as-oil-falls-5-dec-11-2026/">The Library, US markets pre-market briefing, Dec. 11, 2026</a></li>
+<li><a href="https://thelibraryestate.com/futures-options-market-report-oil-settles-about-6-lower-lowest-since-august-as-iran-war-vote-and-israel-leadership-change-strip-out-the-risk-premium-dec-11-2026/">The Library, Futures and options market report, Dec. 11, 2026</a></li>
+<li><a href="https://thelibraryestate.com/precious-metals-daily-briefing-gold-and-silver-rebound-after-thursdays-sharp-selloff-as-dollar-eases-dec-11-2026/">The Library, Precious metals daily briefing, Dec. 11, 2026</a></li>
+<li><a href="https://thelibraryestate.com/forex-new-york-afternoon-update-wall-street-rebounds-as-oil-extends-its-plunge-dec-11-2026/">The Library, Forex New York afternoon update, Dec. 11, 2026</a></li>
+<li><a href="https://thelibraryestate.com/cryptocurrency-markets-north-american-session-report-bitcoin-holds-in-the-46000s-as-the-etf-inflow-streak-ends-and-goldman-withdraws-its-bitcoin-income-etf-before-launch-dec-11-2026/">The Library, Cryptocurrency markets North American session report, Dec. 11, 2026</a></li>
+<li><a href="https://thecompanychronicle.com/story/crypto-prices-today-december-11-2026">The Company Chronicle, Crypto prices today, Dec. 11, 2026</a></li>
+<li><a href="https://mlq.ai/news/european-stocks-fall-07-and-post-a-2-weekly-loss-as-bp-and-shell-sink/">MLQ, European stocks fall 0.7% and post a 2% weekly loss, Dec. 11, 2026</a></li>
+<li><a href="https://thelibraryestate.com/japan-markets-closing-report-nikkei-closes-3-8-lower-at-57564-61-as-chip-and-materials-names-lead-a-broad-sell-off-dec-11-2026/">The Library, Japan markets closing report, Dec. 11, 2026</a></li>
+<li><a href="https://thelibraryestate.com/hong-kong-markets-closing-report-hang-seng-falls-0-88-as-geely-and-meituan-rise-against-the-market-dec-11-2026/">The Library, Hong Kong markets closing report, Dec. 11, 2026</a></li>
+<li><a href="https://thelibraryestate.com/china-shanghai-markets-closing-report-shanghai-closes-0-65-lower-at-3629-10-as-chip-names-lead-the-fall-and-home-appliances-rise-dec-11-2026/">The Library, China (Shanghai) markets closing report, Dec. 11, 2026</a></li>
+<li><a href="https://thelibraryestate.com/india-markets-closing-report-sensex-surges-765-points-to-84605-as-a-crude-slide-fuels-an-auto-and-bank-rebound-dec-11-2026/">The Library, India markets closing report, Dec. 11, 2026</a></li>
+<li><a href="https://tradingeconomics.com/articles/12112026162654.htm">Trading Economics, Week ahead, Dec. 14, 2026</a></li>
+<li><a href="https://tradingeconomics.com/united-states/2-year-note-yield">Trading Economics, US 2-year, 10-year and 30-year yields, Dec. 11, 2026</a></li>
+<li><a href="https://tradingeconomics.com/united-states/government-bond-yield">Trading Economics, US 10-year Treasury yield, Dec. 11, 2026</a></li>
+<li><a href="https://tradingeconomics.com/germany/government-bond-yield">Trading Economics, Germany 10-year Bund yield, Dec. 11, 2026</a></li>
+<li><a href="https://tradingeconomics.com/japan/government-bond-yield">Trading Economics, Japan 10-year yield, Dec. 11, 2026</a></li>
+<li><a href="https://www.cnbcafrica.com/2026/south-african-rand-flat-as-focus-shifts-to-domestic-inflation-readings-next-week">CNBC Africa, South African rand flat as focus shifts to domestic inflation readings next week, Dec. 11, 2026</a></li>
+<li><a href="https://telegraph.ng/news/2026/12/11/dollar-to-naira-exchange-rate-today-december-11-2026/">The Telegraph Nigeria, Dollar to naira exchange rate today, Dec. 11, 2026</a></li>
+<li><a href="https://heritagereview.com/senate-clears-stopgap-funding-bill-nearly-dodging-a-holiday-shutdown">Heritage Review, Senate clears stopgap funding bill, Dec. 11, 2026</a></li>
+<li><a href="https://www.govexec.com/management/2026/12/stopgap-funding-bill-avert-government-shutdown-clears-early-senate-vote/417736/">Government Executive, Stopgap funding bill clears early Senate vote, Dec. 11, 2026</a></li>
+<li><a href="https://www.citinewsroom.com/2026/12/fidelity-bank-ghana-extends-ipo-offer-period-to-december-11/">Citi Newsroom, Fidelity Bank Ghana extends IPO offer period to December 11, Dec. 9, 2026</a></li>
 </ul>
 <p class="notice">This briefing is information, not investment advice. Prices move quickly; check the live board or your broker before acting.</p></div>
 </div></section></main>""" + FOOT
@@ -366,34 +366,34 @@ write("wisdom/index.html", wisdom)
 
 # ---------------- Africa ----------------
 news = [
- ("Dec 10, 2026", "South Africa", "South African mining output falls 7.3% in October, a sixth straight annual decline",
-  "Mining production fell 7.3% from a year earlier in October, Statistics South Africa said on Thursday, though it rose 4.2% from September. Coal (−9.8%) and gold (−13%) were the biggest drags, while platinum group metals fell 4.8%, iron ore 8.3% and diamonds 74.5%. Output in the three months to October was 2.9% lower than in the previous three months. Business Day pointed to sharply higher fuel prices since April, high electricity tariffs and persistent rail and port problems.",
-  "Why it matters: mining is about 6% of the economy and a major source of export earnings; a weak sector adds pressure on the rand, which fell 1.3% against a surging dollar on Thursday.",
-  "Business Day", "https://www.businessday.co.za/economy/2026-12-10-coal-leads-decline-as-mining-output-slumps-73-in-october/"),
- ("Dec 10, 2026", "Pan-African", "Afreximbank presses to bring home $500 billion of African money invested abroad",
-  "At its second Portfolio Managers Forum in Victoria Falls, Zimbabwe, Afreximbank urged central banks, pension funds, sovereign wealth funds and insurers to invest more on the continent. It says about $500 billion of African assets under management is held abroad, while it puts the development financing gap at $100 billion. Its deposit programme for central banks now supplies almost 35% of the bank's funding, said Reserve Bank of Zimbabwe Governor John Mushayavanhu.",
-  "Why it matters: even a small share of offshore reserves and pension money placed in African markets would deepen local bond and stock markets, though the bank itself stressed the need for better governance and risk controls.",
-  "Wisevoter", "https://wisevoter.com/world/2026/12/10/afreximbank-victoria-falls-forum-african-capital"),
- ("Dec 9, 2026", "Nigeria", "IFC lends $40 million to FCMB for small-business lending",
-  "The IFC signed a $40 million financing agreement with First City Monument Bank, funded through the IDA private sector window's blended-finance facility. FCMB aims to lend $500 million to micro and small businesses by 2029, including $154 million to farmers and agricultural firms, which the partners expect to support more than 90,000 jobs over five years. Fewer than 5% of Nigerian small businesses have formal credit, though they account for 84% of jobs.",
-  "Why it matters: cheaper, longer-term dollar funding lets a Nigerian bank lend to small firms it might otherwise avoid, at a time when local interest rates remain high.",
-  "Tribune Online", "https://tribuneonlineng.com/ifc-fcmb-sign-40m-deal-to-boost-lending-to-nigerian-msmes/"),
- ("Dec 9, 2026", "Kenya", "Kenya's central bank holds at 8.75% even as inflation tops its range",
-  "The Central Bank of Kenya kept its benchmark rate at 8.75% for a fifth straight meeting on December 9, though November inflation rose to 7.6%, just above the top of its 2.5% to 7.5% target range. It blamed temporary supply factors such as milk, maize and transport costs, and expects inflation to fall back with better weather, lower oil prices and a cut in VAT on fuel. It forecasts growth of 5.0% in 2026 and 5.3% in 2027. Private-sector credit grew 10.6% in the year to November, bad loans fell to 13.8% of the total, and reserves stood at $13.6 billion, about 5.3 months of imports. Cytonn had expected a hike to defend the shilling.",
-  "Why it matters: steady rates keep credit flowing to Kenyan firms, but falling reserves and above-target inflation leave the door open to a hike in February.",
-  "Rio Times", "https://www.riotimesonline.com/kenya-central-bank-holds-rate-8-75-december-2026"),
- ("Dec 9, 2026", "Ghana", "Fidelity Bank Ghana's IPO closes on Friday, December 11",
-  "Fidelity Bank Ghana has extended its initial public offering by two working days, to 4 p.m. on Friday, December 11, with the approval of the Securities and Exchange Commission, after disruptions to banking apps and digital payments in Ghana. The Bank of Ghana reported cyberattacks on financial firms on November 29. Shares are now due to be allotted on December 14 to 15 and to list on the Ghana Stock Exchange on December 21. The report did not give the offer size or price.",
-  "Why it matters: a sizeable bank listing would add depth to the Ghana Stock Exchange, where new listings are rare.",
-  "Citi Newsroom", "https://www.citinewsroom.com/2026/12/fidelity-bank-ghana-extends-ipo-offer-period-to-december-11/"),
- ("Dec 9, 2026", "Ghana and Uganda", "IFC puts up to $14 million into JUMO's mobile-loan securitisations",
-  "The IFC will provide up to $14 million to asset-backed programmes run by the fintech JUMO: up to $10 million in Ghana, split between senior and mezzanine loans, and a $4 million mezzanine facility in Uganda alongside an existing Standard Bank structure. The money funds mobile-money loans, mainly to small businesses, for an initial 12 months, extendable to three years. JUMO says it has 36 million customers and has made more than 280 million loans.",
-  "Why it matters: packaging small digital loans into securities could open Africa's more than $700 billion of pension and insurance money to small-business lending.",
-  "Launch Base Africa", "https://launchbaseafrica.com/2026/12/09/ifc-backs-14m-jumo-deal-as-african-fintech-securitisation-gains-ground/"),
- ("Dec 9, 2026", "Pan-African", "African Development Bank and US DFC agree to co-invest in big projects",
-  "The African Development Bank Group and the US International Development Finance Corporation signed a two-year, non-binding partnership at the US–Africa Business Summit in Mauritius to pool project preparation, guarantees, risk-sharing and loan syndication. It targets energy, transport, critical minerals, agriculture, health and industry, and could support Mission 300, the drive to connect 300 million Africans to electricity by 2030. Any financing still needs each lender's approval; progress will be reviewed at the 2027 summit in Abidjan.",
-  "Why it matters: pairing a US lender with Africa's main development bank could bring more private money into large projects, but no amounts were committed.",
-  "African Development Bank", "https://www.afdb.org/en/news-and-events/press-releases/african-development-bank-group-us-dfc-open-new-99287"),
+ ('Dec 9, 2026', 'South Africa', 'Vumatel and DFA owner Maziv completes R34 billion debt refinancing',
+  'Maziv, which owns the fibre network operators Vumatel and Dark Fibre Africa, completed a refinancing of its senior debt with R34 billion of total funding capacity: R20 billion committed and R14 billion uncommitted. RMB and Standard Bank arranged the loans, which involve ten financial institutions. The company said the money extends its debt maturities and funds further network building.',
+  'Why it matters: one of the largest local-currency corporate loans this year shows South African banks are still willing to fund long-term digital infrastructure, even with interest rates high.',
+  'TechFinancials', 'https://techfinancials.co.za/2026/12/09/maziv-completes-r34-billion-senior-debt-refinancing-to-fuel-south-africas-fibre-network-growth/'),
+ ('Dec 8, 2026', 'Nigeria and pan-African', 'Dangote Group plans at least $68 billion of African investment by 2030',
+  'Senior Dangote executives told a company event in Lagos that the group plans to invest at least $68 billion across Africa by 2030, about $18 billion more than the plan reported in September. More than two-thirds goes to oil refining, including 700,000-barrel-a-day refineries planned in Egypt and Kenya and a doubling of the Lagos refinery to 1.4 million barrels a day; 16% goes to new businesses and 11% to fertiliser. The group also plans a fuel pipeline to West African markets and 10 GW of power. Over half is to come from internal cash, with the rest from Eurobonds, international share listings and green bonds; the CFO expects to end 2026 with $13.1 billion of cash and $8.2 billion of debt.',
+  'Why it matters: the plan would make Dangote a continent-wide fuel supplier and a large issuer in debt and equity markets, but the projects are plans, not commitments, and need financing and government approvals.',
+  'Nairametrics (Reuters)', 'https://nairametrics.com/2026/12/09/dangote-group-plans-68-billion-investment-across-africa-by-2030/'),
+ ('Dec 10, 2026', 'South Africa', 'South African mining output falls 7.3% in October, a sixth straight annual decline',
+  'Mining production fell 7.3% from a year earlier in October, Statistics South Africa said on Thursday, though it rose 4.2% from September. Coal (−9.8%) and gold (−13%) were the biggest drags, while platinum group metals fell 4.8%, iron ore 8.3% and diamonds 74.5%. Output in the three months to October was 2.9% lower than in the previous three months. Business Day pointed to sharply higher fuel prices since April, high electricity tariffs and persistent rail and port problems.',
+  'Why it matters: mining is about 6% of the economy and a major source of export earnings; a weak sector adds pressure on the rand, which fell 1.3% against a surging dollar on Thursday.',
+  'Business Day', 'https://www.businessday.co.za/economy/2026-12-10-coal-leads-decline-as-mining-output-slumps-73-in-october/'),
+ ('Dec 8, 2026', 'Pan-African', 'Africa Finance Corporation to take a majority stake in grid builder Gridworks',
+  "The Africa Finance Corporation (AFC) and its subsidiary AFC Capital Partners will invest $306 million in Gridworks, the power-grid developer founded by British International Investment (BII) in 2019, including up to $75 million from AFC's climate resilience fund. AFC will become the majority owner once the deal closes, which needs regulatory approvals; BII stays a significant minority shareholder. Gridworks has transmission and distribution projects in Ethiopia, Uganda, Mozambique, Burundi and the Democratic Republic of Congo.",
+  'Why it matters: weak transmission lines are a major bottleneck for African power, and more capital for a specialist grid developer could speed up projects that connect new power plants to customers.',
+  'Rio Times', 'https://www.riotimesonline.com/lender-moves-to-own-africa-grid-builder'),
+ ('Dec 8, 2026', 'South Africa', "Gold Fields drops its $25.9 billion approach for Australia's Northern Star",
+  "Gold Fields withdrew its improved proposal for Northern Star Resources, valued at about A$39.33 billion ($25.9 billion), after Northern Star's board declined to engage or give it access to non-public information. Gold Fields shares barely moved on the news, after gaining 19% over the previous two weeks. The company can now focus on matters such as Ghana's response to its request to renew the leases for its Tarkwa mine.",
+  "Why it matters: the deal would have created the world's second-largest gold producer; its collapse keeps Gold Fields' capital at home for now, with Ghana's lease decision the next key risk for shareholders.",
+  'Miningmx', 'https://miningmx.com/2026-12-08-gold-fields-walks-away-from-northern-star-takeover-bid/'),
+ ('Dec 9, 2026', 'Kenya', "Kenya's central bank holds at 8.75% even as inflation tops its range",
+  'The Central Bank of Kenya kept its benchmark rate at 8.75% for a fifth straight meeting on December 9, though November inflation rose to 7.6%, just above the top of its 2.5% to 7.5% target range. It blamed temporary supply factors such as milk, maize and transport costs, and expects inflation to fall back with better weather, lower oil prices and a cut in VAT on fuel. It forecasts growth of 5.0% in 2026 and 5.3% in 2027. Private-sector credit grew 10.6% in the year to November, bad loans fell to 13.8% of the total, and reserves stood at $13.6 billion, about 5.3 months of imports. Cytonn had expected a hike to defend the shilling.',
+  'Why it matters: steady rates keep credit flowing to Kenyan firms, but falling reserves and above-target inflation leave the door open to a hike in February.',
+  'Rio Times', 'https://www.riotimesonline.com/kenya-central-bank-holds-rate-8-75-december-2026'),
+ ('Dec 11, 2026', 'Ghana', "Fidelity Bank Ghana's IPO closed on Friday, December 11",
+  'Fidelity Bank Ghana extended its initial public offering by two working days, to 4 p.m. on Friday, December 11, with the approval of the Securities and Exchange Commission, after disruptions to banking apps and digital payments in Ghana. The Bank of Ghana reported cyberattacks on financial firms on November 29. Shares are now due to be allotted on December 14 to 15 and to list on the Ghana Stock Exchange on December 21. The report did not give the offer size or price.',
+  'Why it matters: a sizeable bank listing would add depth to the Ghana Stock Exchange, where new listings are rare.',
+  'Citi Newsroom', 'https://www.citinewsroom.com/2026/12/fidelity-bank-ghana-extends-ipo-offer-period-to-december-11/'),
 ]
 news_html = "".join(
     f'<li><div><p class="meta">{d}</p><span class="badge badge--building">{c}</span></div>'
@@ -405,17 +405,17 @@ africa = head("Africa", "Business and investment opportunities and news across s
 <p class="section-num">Africa desk</p>
 <h1>Business and investment in Africa</h1>
 <p class="dek">News, deals and opportunities across the continent, with a focus on sub-Saharan Africa.</p>
-<div class="dateline"><span class="meta">Updated Thursday, December 10, 2026</span></div>
+<div class="dateline"><span class="meta">Updated Friday, December 11, 2026</span></div>
 <ol class="news">{news_html}</ol>
 </section>
 
 <section class="section"><div class="wrap">
 <div class="section-head"><p class="section-num">Opportunities</p><h2>Where the money is going</h2></div>
 <div class="grid">
-<div class="block"><h3>Debt and interest rates</h3><p>The Fed's signal of more hikes and Thursday's 1% jump in the dollar raise the cost of dollar borrowing for African governments and companies, and pushed the rand and naira weaker. Kenya held its rate at 8.75% with inflation just above its ceiling, while Ghana, with inflation down to 5.4%, has room after cutting to 11% in November.</p></div>
-<div class="block"><h3>Listings and capital markets</h3><p>Fidelity Bank Ghana's IPO closes on Friday ahead of a December 21 listing. Afreximbank's push to bring home some of the $500 billion of African money managed abroad, and IFC's backing for JUMO's loan securitisations, both aim at deeper local capital markets.</p></div>
-<div class="block"><h3>Development finance</h3><p>IFC's $40 million to FCMB targets $500 million of small-business and farm lending in Nigeria by 2029. The African Development Bank and US DFC partnership aims to share risk on large energy, transport and minerals projects, but it is a framework so far, so the test is which projects it actually funds.</p></div>
-<div class="block"><h3>Risks to weigh</h3><p>South Africa's mining output has now fallen for six straight months on a yearly basis, Kenya's inflation is above target, Ghana's financial firms faced cyberattacks, and a stronger dollar is pressing African currencies. Check currency, operational and interest-rate risk before investing.</p></div>
+<div class="block"><h3>Debt and interest rates</h3><p>Friday's 6% drop in oil and a slightly weaker dollar ease some pressure on African fuel importers and dollar borrowers, though the Fed's signal of more hikes keeps dollar funding expensive. South Africa's November inflation figures on Tuesday will shape the Reserve Bank's next move, and Kenya held its rate at 8.75% with inflation just above its ceiling.</p></div>
+<div class="block"><h3>Listings and capital markets</h3><p>Fidelity Bank Ghana's IPO closed on Friday ahead of a planned December 21 listing. Maziv's R34 billion refinancing shows South African banks still lending long term to infrastructure, and Dangote plans to tap Eurobond, green bond and international equity markets to fund its $68 billion programme.</p></div>
+<div class="block"><h3>Development finance</h3><p>The Africa Finance Corporation's $306 million move into Gridworks puts more capital behind power transmission in Ethiopia, Uganda, Mozambique, Burundi and DR Congo. Dangote's plans for refineries in Egypt and Kenya and a West African fuel pipeline would need large financing packages; watch which projects reach a funding decision.</p></div>
+<div class="block"><h3>Risks to weigh</h3><p>South Africa's mining output has fallen for six straight months on a yearly basis, Kenya's inflation is above target, and Gold Fields still awaits Ghana's decision on its Tarkwa leases. Large announced plans, such as Dangote's, can slip or shrink. Check currency, execution and interest-rate risk before investing.</p></div>
 </div>
 <p class="notice disclaimer">This page is information, not investment advice. Do your own research and consult a licensed adviser before investing.</p>
 </div></section></main>""" + FOOT
