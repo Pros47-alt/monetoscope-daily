@@ -65,6 +65,7 @@ table.board{width:100%;border-collapse:collapse;font-size:.92rem}
       '<h2>'+esc(e.title)+'</h2>'+
       '<p class="verse">&ldquo;'+esc(e.scripture)+'&rdquo;</p>'+
       '<p class="ref">'+esc(e.reference)+'</p>'+
+      (e.audio&&e.audio.src?'<figure class="song" style="margin:20px 0 24px;max-width:68ch"><figcaption class="meta" style="margin-bottom:8px">Song for today: <strong>'+esc(e.audio.title||'')+'</strong>'+(e.audio.note?' &middot; '+esc(e.audio.note):'')+'</figcaption><audio controls preload="none" style="width:100%" src="'+esc(e.audio.src)+'">Your browser cannot play this audio.</audio></figure>':'')+
       '<div class="reflection">'+paras+'</div>'+
       (e.principle?'<p class="notice"><strong>Principle:</strong> '+esc(e.principle)+'</p>':'')+
       '<p class="byline">Dr. Prosper Stephane Ateba Bouli</p>';

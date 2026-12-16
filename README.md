@@ -28,3 +28,6 @@ Open `daily/wisdom/entries.json` on GitHub, click the pencil icon, add a block a
 Blocks are separated by commas, with no comma after the last one. The page shows the newest entry dated today or earlier, so you can write ahead. Delete the sample entry (`"placeholder": true`) once your first real one is in.
 
 Optional extras in an entry: `"series": "Divine Financial Nuggets"` shows a label above the title. Inside `reflection`, `**text**` is bold, a paragraph starting with `- ` becomes a bullet point, and one starting with `## ` becomes a subheading.
+
+To add the day's song, put the MP3 in `daily/wisdom/audio/` and add to the entry:
+`"audio": {"src": "audio/2026-12-16-your-ways-are-sure.mp3", "title": "Song title", "note": "excerpt"}`. A player then appears under the verse. `note` is optional.
